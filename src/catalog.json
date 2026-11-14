@@ -10,9 +10,9 @@
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "f4ddc67176bcd5097ef3adf4ea9746e9de286488146628d85897f93bd97912b3",
+    "seedSha256": "382b2426a0b345d1366255f277baf2546fc5f79215c0c2c9a63cd210242326d0",
     "sectionCount": 44,
-    "settingCount": 464
+    "settingCount": 467
   },
   "sections": {
     "folders": {
@@ -227,6 +227,16 @@
       "summary": "Options that apply to the whole store.",
       "tier": "essential",
       "settings": {
+        "cold_reads": {
+          "key": "cold_reads",
+          "label": "Cold Reads",
+          "help": "Limit of concurrent prefetched block reads from disk (0 unlimited).",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 0,
+          "emit": "whenChanged",
+          "min": 0
+        },
         "gpu_scan_minimum": {
           "key": "gpu_scan_minimum",
           "label": "GPU Scan Minimum",
@@ -256,6 +266,26 @@
           "kind": "boolean",
           "default": true,
           "emit": "whenChanged"
+        },
+        "memory_ceiling": {
+          "key": "memory_ceiling",
+          "label": "Memory Ceiling",
+          "help": "Bytes of process memory above which cache is released when current (0 disables).",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 0,
+          "emit": "whenChanged",
+          "min": 0
+        },
+        "memory_reserve": {
+          "key": "memory_reserve",
+          "label": "Memory Reserve",
+          "help": "Bytes of unused memory restored by cache release when current (0 disables).",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 0,
+          "emit": "whenChanged",
+          "min": 0
         },
         "turbo": {
           "key": "turbo",

@@ -167,6 +167,13 @@
     "section": "Database",
     "description": "Options that apply to the whole store.",
     "advanced": false,
+    "cold_reads": {
+      "name": "Cold Reads",
+      "description": "Limit of concurrent prefetched block reads from disk (0 unlimited).",
+      "default": 0,
+      "control": "number",
+      "min": 0
+    },
     "gpu_scan_minimum": {
       "name": "GPU Scan Minimum",
       "description": "Minimum transactions for a silent payment scan to use the GPU.",
@@ -186,6 +193,20 @@
       "description": "Save unconfirmable block state (prevents revalidation).",
       "default": true,
       "control": "flag"
+    },
+    "memory_ceiling": {
+      "name": "Memory Ceiling",
+      "description": "Bytes of process memory above which cache is released when current (0 disables).",
+      "default": 0,
+      "control": "number",
+      "min": 0
+    },
+    "memory_reserve": {
+      "name": "Memory Reserve",
+      "description": "Bytes of unused memory restored by cache release when current (0 disables).",
+      "default": 0,
+      "control": "number",
+      "min": 0
     },
     "turbo": {
       "name": "Turbo",

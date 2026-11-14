@@ -25,9 +25,12 @@
     "verbose": false
   },
   "database": {
+    "cold_reads": 0,
     "gpu_scan_minimum": 65536,
     "interval_depth": 11,
     "mark_unconfirmable": true,
+    "memory_ceiling": 0,
+    "memory_reserve": 0,
     "turbo": true
   },
   "table.candidate": {
