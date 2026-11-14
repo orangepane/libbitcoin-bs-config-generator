@@ -10,7 +10,7 @@
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "382b2426a0b345d1366255f277baf2546fc5f79215c0c2c9a63cd210242326d0",
+    "seedSha256": "41ba453ce4bf01e9aaa77d0f7ad689346285d141cbe626dc06548903689d06a6",
     "sectionCount": 44,
     "settingCount": 467
   },
@@ -3263,10 +3263,12 @@
         "bind": {
           "key": "bind",
           "label": "Bind",
-          "help": "IP address to bind (empty disables).",
+          "help": "IP address to bind, defaults to loopback.",
           "tier": "service",
           "kind": "list",
-          "default": [],
+          "default": [
+            "127.0.0.1:8080"
+          ],
           "emit": "whenChanged"
         },
         "cert_auth": {
@@ -3304,7 +3306,7 @@
           "help": "The required maximum number of connections.",
           "tier": "service",
           "kind": "integer",
-          "default": 0,
+          "default": 10,
           "emit": "whenChanged",
           "min": 0
         },

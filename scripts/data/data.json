@@ -2155,8 +2155,10 @@
     },
     "bind": {
       "name": "Bind",
-      "description": "IP address to bind (empty disables).",
-      "default": [],
+      "description": "IP address to bind, defaults to loopback.",
+      "default": [
+        "127.0.0.1:8080"
+      ],
       "control": "list"
     },
     "cert_auth": {
@@ -2181,7 +2183,7 @@
     "connections": {
       "name": "Connections",
       "description": "The required maximum number of connections.",
-      "default": 0,
+      "default": 10,
       "control": "number",
       "min": 0
     },

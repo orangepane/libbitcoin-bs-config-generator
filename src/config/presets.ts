@@ -45,7 +45,7 @@ export const PRESETS: Preset[] = [
     id: 'local-admin',
     title: 'Local admin',
     rationale:
-      'Admin and native interfaces on loopback only, ten clients each.',
+      'Native REST on loopback, ten clients. Admin is already on loopback at the network\'s default port.',
     config: localAdmin,
   },
   {

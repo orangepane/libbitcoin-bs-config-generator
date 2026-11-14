@@ -42,6 +42,16 @@ function isEmptyValue (value: ConfigValue | undefined): boolean {
   return false;
 }
 
+/**
+ * Whether the service listens: the bind in force at runtime. An empty list writes
+ * no line, so bs applies the default and the service still runs.
+ */
+function isServiceOn (section: SectionDef, settings: Settings, defaults: Settings): boolean {
+  const key = section.enableKey ?? 'bind';
+  const stored = settings[section.key]?.[key];
+  return !isEmptyValue(isEmptyValue(stored) ? defaults[section.key]?.[key] : stored);
+}
+
 function matchesQuery (setting: SettingDef, query: string): boolean {
   if (query === '') return true;
   return (
@@ -57,13 +67,11 @@ function rowState (
   value: ConfigValue,
   defaultValue: ConfigValue,
   settings: Settings,
+  defaults: Settings,
   errors: Record<string, string>,
 ): RowState {
-  const values = settings[section.key] ?? {};
   const enableEmpty =
-    section.service === true &&
-    section.enableKey !== undefined &&
-    isEmptyValue(values[section.enableKey]);
+    section.service === true && !isServiceOn(section, settings, defaults);
 
   if (enableEmpty && setting.key !== section.enableKey) return 'disabled';
   if (setting.fixedAtCreation === true) return 'fixed';
@@ -129,7 +137,7 @@ export function SettingsList ({
         ? sectionValues[setting.key]
         : sectionDefaults[setting.key];
       const defaultValue = sectionDefaults[setting.key];
-      const state = rowState(section, setting, value, defaultValue, settings, errors);
+      const state = rowState(section, setting, value, defaultValue, settings, defaults, errors);
       models.push({
         section,
         setting,
@@ -176,7 +184,7 @@ export function SettingsList ({
           rows,
           advanced,
           variant: 'service',
-          enabled: !isEmptyValue(settings[section.key]?.[section.enableKey ?? '']),
+          enabled: isServiceOn(section, settings, defaults),
         });
       } else {
         const rows = all.filter(
@@ -209,7 +217,7 @@ export function SettingsList ({
         rows,
         advanced,
         variant: 'service',
-        enabled: !isEmptyValue(settings[section.key]?.[section.enableKey ?? '']),
+        enabled: isServiceOn(section, settings, defaults),
       });
     }
     const tables = ordered

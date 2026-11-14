@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import catalogJson from '../../src/catalog.json';
 import { PRESETS, applyPreset, presetById } from '../../src/config/presets';
-import { clone, getDefaults } from '../../src/config/defaults';
+import { clone, getDefaults, valuesEqual } from '../../src/config/defaults';
 import { validateCatalog } from '../../src/catalog.schema';
 import type { Catalog, Kind } from '../../src/catalog.schema';
 import type { ConfigValue, Preset } from '../../src/config/types';
@@ -123,6 +123,18 @@ describe('preset contents', () => {
         if (!setting) continue;
         const where = `${preset.id}: ${sectionKey}.${key} (${setting.kind})`;
         expect(valueMatchesKind(setting.kind, value), where).toBe(true);
+      }
+    }
+  });
+
+  it('never restates a catalog default, which would write nothing', () => {
+    const defaults = getDefaults(catalog);
+    for (const preset of PRESETS) {
+      for (const [sectionKey, key, value] of presetEntries(preset)) {
+        expect(
+          valuesEqual(value, defaults[sectionKey][key]),
+          `${preset.id}: ${sectionKey}.${key} is already the default`
+        ).toBe(false);
       }
     }
   });

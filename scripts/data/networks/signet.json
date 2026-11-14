@@ -4,6 +4,11 @@
     "source": "https://github.com/libbitcoin/libbitcoin.github.io/blob/3575750/configuration/md/signet.md",
     "note": "Settings in which this network differs from the mainnet defaults, as bs prints them."
   },
+  "admin": {
+    "bind": [
+      "127.0.0.1:38080"
+    ]
+  },
   "bitcoin": {
     "network": "signet",
     "bip16_activation_time": 1329264000,

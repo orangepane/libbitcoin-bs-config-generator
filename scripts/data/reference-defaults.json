@@ -385,11 +385,13 @@
   },
   "admin": {
     "allow_opaque_origin": false,
-    "bind": [],
+    "bind": [
+      "127.0.0.1:8080"
+    ],
     "cert_auth": "",
     "cert_path": "",
     "connect_timeout_seconds": 0,
-    "connections": 0,
+    "connections": 10,
     "credential": [],
     "default": "index.html",
     "expiration_minutes": 60,

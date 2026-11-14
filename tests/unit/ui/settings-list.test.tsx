@@ -133,6 +133,20 @@ describe('SettingsList', () => {
     expect(hidden.closest('details')).not.toBeNull();
   });
 
+  it('keeps a service on when an empty bind falls back to the default', () => {
+    // An empty list writes no line, so bs applies its loopback default and admin
+    // still runs. The card must report the bind in force, not the stored list.
+    const initial = clone(defaults);
+    initial.admin.bind = [];
+
+    const { container } = render(<Harness initial={initial} view="essentials" />);
+    const card = container.querySelector('[data-section="admin"]') as HTMLElement;
+
+    expect(card).toHaveAttribute('data-enabled', 'true');
+    expect(card.querySelector('.row-chip')).toHaveTextContent('On');
+    expect(row(card, 'admin', 'connections')).not.toHaveAttribute('data-state', 'disabled');
+  });
+
   it('renders the store blueprint with one details block per table', () => {
     const { container } = render(<Harness initial={clone(defaults)} view="essentials" />);
     const blueprint = container.querySelector('.table-blueprint') as HTMLElement;
