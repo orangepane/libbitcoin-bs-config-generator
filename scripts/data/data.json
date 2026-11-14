@@ -2522,6 +2522,20 @@
       "default": [],
       "control": "list"
     },
+    "protocol_maximum": {
+      "name": "Protocol Maximum",
+      "description": "The maximum interface version (bitcoind version encoding).",
+      "default": 320000,
+      "control": "number",
+      "min": 0
+    },
+    "protocol_minimum": {
+      "name": "Protocol Minimum",
+      "description": "The minimum interface version (bitcoind version encoding).",
+      "default": 300000,
+      "control": "number",
+      "min": 0
+    },
     "rate_limit": {
       "name": "Rate Limit",
       "description": "The send rate limit in bytes per second (0 uses the network setting).",
@@ -3290,6 +3304,13 @@
       "description": "The allowed origin (see CORS) (empty disables).",
       "default": [],
       "control": "list"
+    },
+    "protocol_version": {
+      "name": "Protocol Version",
+      "description": "The interface version (10000 major, 100 minor, patch).",
+      "default": 30000,
+      "control": "number",
+      "min": 0
     },
     "rate_limit": {
       "name": "Rate Limit",

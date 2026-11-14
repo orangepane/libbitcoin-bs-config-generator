@@ -10,9 +10,9 @@
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "78b9d49ec56b73f4a22be06b237ab01b79f85e3dbf1bffb386deae0b217ae097",
+    "seedSha256": "f4ddc67176bcd5097ef3adf4ea9746e9de286488146628d85897f93bd97912b3",
     "sectionCount": 44,
-    "settingCount": 461
+    "settingCount": 464
   },
   "sections": {
     "folders": {
@@ -3822,6 +3822,26 @@
           "default": [],
           "emit": "whenChanged"
         },
+        "protocol_maximum": {
+          "key": "protocol_maximum",
+          "label": "Protocol Maximum",
+          "help": "The maximum interface version (bitcoind version encoding).",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 320000,
+          "emit": "whenChanged",
+          "min": 0
+        },
+        "protocol_minimum": {
+          "key": "protocol_minimum",
+          "label": "Protocol Minimum",
+          "help": "The minimum interface version (bitcoind version encoding).",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 300000,
+          "emit": "whenChanged",
+          "min": 0
+        },
         "rate_limit": {
           "key": "rate_limit",
           "label": "Rate Limit",
@@ -4981,6 +5001,16 @@
           "kind": "list",
           "default": [],
           "emit": "whenChanged"
+        },
+        "protocol_version": {
+          "key": "protocol_version",
+          "label": "Protocol Version",
+          "help": "The interface version (10000 major, 100 minor, patch).",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 30000,
+          "emit": "whenChanged",
+          "min": 0
         },
         "rate_limit": {
           "key": "rate_limit",

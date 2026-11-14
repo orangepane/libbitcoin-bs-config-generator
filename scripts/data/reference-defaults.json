@@ -445,6 +445,8 @@
     "maximum_request": 8004096,
     "minimum_buffer": 4096,
     "origin": [],
+    "protocol_maximum": 320000,
+    "protocol_minimum": 300000,
     "rate_limit": 0,
     "safe": [],
     "server": "libbitcoin/4"
@@ -569,6 +571,7 @@
     "maximum_request": 8004096,
     "minimum_buffer": 4096,
     "origin": [],
+    "protocol_version": 30000,
     "rate_limit": 0,
     "safe": [],
     "server": "libbitcoin/4"
