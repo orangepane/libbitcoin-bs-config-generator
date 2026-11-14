@@ -269,12 +269,9 @@
     "compact_timeout_seconds": 10,
     "currency_window_minutes": 1440,
     "delay_inbound": true,
-    "fee_estimate_horizon": 1008,
     "limited_blocks": false,
     "maximum_concurrency": 50000,
     "maximum_height": 0,
-    "memory_priority": true,
-    "minimum_bump_rate": 0.0,
     "minimum_fee_rate": 1e-06,
     "provide_blocks": true,
     "provide_filters": false,
@@ -450,9 +447,7 @@
     "origin": [],
     "rate_limit": 0,
     "safe": [],
-    "server": "libbitcoin/4",
-    "subversion": "/libbitcoin:server/",
-    "version": 0.0
+    "server": "libbitcoin/4"
   },
   "zmq": {
     "bind": [],

@@ -1505,13 +1505,6 @@
       "default": true,
       "control": "flag"
     },
-    "fee_estimate_horizon": {
-      "name": "Fee Estimate Horizon",
-      "description": "Fee estimation horizon, limited to 1008 (0 disables).",
-      "default": 1008,
-      "control": "number",
-      "min": 0
-    },
     "limited_blocks": {
       "name": "Limited Blocks",
       "description": "Limit block service to recent blocks.",
@@ -1530,19 +1523,6 @@
       "description": "Maximum block height to populate (unlimited).",
       "default": 0,
       "control": "number",
-      "min": 0
-    },
-    "memory_priority": {
-      "name": "Memory Priority",
-      "description": "Set the process to high memory priority.",
-      "default": true,
-      "control": "flag"
-    },
-    "minimum_bump_rate": {
-      "name": "Minimum Bump Rate",
-      "description": "Minimum fee rate increment for conflicting tx acceptance.",
-      "default": 0.0,
-      "control": "decimal",
       "min": 0
     },
     "minimum_fee_rate": {
@@ -2560,19 +2540,6 @@
       "description": "The server name (HTTP header).",
       "default": "libbitcoin/4",
       "control": "text"
-    },
-    "subversion": {
-      "name": "Subversion",
-      "description": "The subversion identity (getnetworkinfo).",
-      "default": "/libbitcoin:server/",
-      "control": "text"
-    },
-    "version": {
-      "name": "Version",
-      "description": "The version identity (getnetworkinfo).",
-      "default": 0.0,
-      "control": "decimal",
-      "min": 0
     }
   },
   "zmq": {

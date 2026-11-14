@@ -10,9 +10,9 @@
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "0bac638598b940d0c7d6b50af764b8db585006aa90e0aca7e3f568a5cad455d5",
+    "seedSha256": "78b9d49ec56b73f4a22be06b237ab01b79f85e3dbf1bffb386deae0b217ae097",
     "sectionCount": 44,
-    "settingCount": 466
+    "settingCount": 461
   },
   "sections": {
     "folders": {
@@ -2293,16 +2293,6 @@
           "default": true,
           "emit": "whenChanged"
         },
-        "fee_estimate_horizon": {
-          "key": "fee_estimate_horizon",
-          "label": "Fee Estimate Horizon",
-          "help": "Fee estimation horizon, limited to 1008 (0 disables).",
-          "tier": "advanced",
-          "kind": "integer",
-          "default": 1008,
-          "emit": "whenChanged",
-          "min": 0
-        },
         "limited_blocks": {
           "key": "limited_blocks",
           "label": "Limited Blocks",
@@ -2329,25 +2319,6 @@
           "help": "Maximum block height to populate (unlimited).",
           "tier": "essential",
           "kind": "integer",
-          "default": 0,
-          "emit": "whenChanged",
-          "min": 0
-        },
-        "memory_priority": {
-          "key": "memory_priority",
-          "label": "Memory Priority",
-          "help": "Set the process to high memory priority.",
-          "tier": "advanced",
-          "kind": "boolean",
-          "default": true,
-          "emit": "whenChanged"
-        },
-        "minimum_bump_rate": {
-          "key": "minimum_bump_rate",
-          "label": "Minimum Bump Rate",
-          "help": "Minimum fee rate increment for conflicting tx acceptance.",
-          "tier": "advanced",
-          "kind": "decimal",
           "default": 0,
           "emit": "whenChanged",
           "min": 0
@@ -3878,25 +3849,6 @@
           "kind": "text",
           "default": "libbitcoin/4",
           "emit": "whenChanged"
-        },
-        "subversion": {
-          "key": "subversion",
-          "label": "Subversion",
-          "help": "The subversion identity (getnetworkinfo).",
-          "tier": "advanced",
-          "kind": "text",
-          "default": "/libbitcoin:server/",
-          "emit": "whenChanged"
-        },
-        "version": {
-          "key": "version",
-          "label": "Version",
-          "help": "The version identity (getnetworkinfo).",
-          "tier": "advanced",
-          "kind": "decimal",
-          "default": 0,
-          "emit": "whenChanged",
-          "min": 0
         }
       },
       "service": true,
