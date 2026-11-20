@@ -35,6 +35,22 @@ const EXPECTED_KIND_COUNTS: Record<Kind, number> = {
   enum: 1,
 };
 
+// The catalog's section order is the tool's own presentation order, not bs's
+// print order; bs reads sections by name, so either serves. [pool] follows
+// [node] in both. Pinned so a seed reorder is a decision, not an accident.
+const EXPECTED_SECTION_ORDER = [
+  'folders', 'log', 'database',
+  'table.candidate', 'table.confirmed', 'table.duplicate', 'table.ecdsa',
+  'table.filter_bk', 'table.filter_tx', 'table.header', 'table.input',
+  'table.ins', 'table.output', 'table.outs', 'table.pool', 'table.presilent',
+  'table.prevalid', 'table.prevout', 'table.scan', 'table.schnorr',
+  'table.silent', 'table.spends', 'table.state', 'table.strong', 'table.tx',
+  'table.txs', 'table.wtxid',
+  'bitcoin', 'forks', 'wallet', 'node', 'pool',
+  'network', 'peer', 'outbound', 'inbound', 'manual',
+  'admin', 'native', 'bitcoind', 'zmq', 'btcd', 'electrum', 'sparrow', 'esplora',
+];
+
 const SERVICE_SECTIONS = 8;
 const TABLE_SECTIONS = 24;
 
@@ -102,6 +118,10 @@ describe('catalog meta', () => {
     expect(catalog.meta.settingCount).toBe(478);
     expect(sections).toHaveLength(45);
     expect(settings).toHaveLength(478);
+  });
+
+  it('prints sections in a deliberate order, [pool] after [node]', () => {
+    expect(Object.keys(catalogJson.sections)).toEqual(EXPECTED_SECTION_ORDER);
   });
 
   it('targets bs v4 and carries a defaults tree per network', () => {
