@@ -1753,7 +1753,7 @@
     "enable_memory_pool": {
       "name": "Enable Memory Pool",
       "description": "Enable memory pool messages.",
-      "default": false,
+      "default": true,
       "control": "flag"
     },
     "enable_not_found": {
@@ -1777,7 +1777,7 @@
     "enable_witness_tx": {
       "name": "Enable Witness TX",
       "description": "Enable witness transaction identifier relay.",
-      "default": false,
+      "default": true,
       "control": "flag"
     },
     "gossip_i2p": {

@@ -10,7 +10,7 @@
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "3810f97bea9e43e4fecc929d5b303ac4474bbb395c046ad22c4e16a291638810",
+    "seedSha256": "528d9daedbf0f09fa33a654dcdaa4014fd39439b5c66ef2c01e4c3649c3ea3be",
     "sectionCount": 45,
     "settingCount": 471
   },
@@ -2665,7 +2665,7 @@
           "help": "Enable memory pool messages.",
           "tier": "advanced",
           "kind": "boolean",
-          "default": false,
+          "default": true,
           "emit": "whenChanged"
         },
         "enable_not_found": {
@@ -2701,7 +2701,7 @@
           "help": "Enable witness transaction identifier relay.",
           "tier": "advanced",
           "kind": "boolean",
-          "default": false,
+          "default": true,
           "emit": "whenChanged"
         },
         "gossip_i2p": {
