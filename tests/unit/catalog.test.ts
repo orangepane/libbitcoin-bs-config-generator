@@ -19,7 +19,7 @@ const fixture = fixtureJson as Record<string, Record<string, ConfigValue>>;
 // The three views are built on this mix, so a change to it is a design change,
 // not a data refresh.
 const EXPECTED_TIER_COUNTS: Record<string, number> = {
-  essential: 11,
+  essential: 12,
   service: 8,
   advanced: 1,
   table: 24,
@@ -27,7 +27,7 @@ const EXPECTED_TIER_COUNTS: Record<string, number> = {
 
 const EXPECTED_KIND_COUNTS: Record<Kind, number> = {
   boolean: 81,
-  integer: 261,
+  integer: 265,
   decimal: 6,
   text: 35,
   path: 32,
@@ -97,11 +97,11 @@ function countBy<T extends string> (values: T[]): Record<string, number> {
 }
 
 describe('catalog meta', () => {
-  it('declares the 44 sections and 467 settings it actually carries', () => {
-    expect(catalog.meta.sectionCount).toBe(44);
-    expect(catalog.meta.settingCount).toBe(467);
-    expect(sections).toHaveLength(44);
-    expect(settings).toHaveLength(467);
+  it('declares the 45 sections and 471 settings it actually carries', () => {
+    expect(catalog.meta.sectionCount).toBe(45);
+    expect(catalog.meta.settingCount).toBe(471);
+    expect(sections).toHaveLength(45);
+    expect(settings).toHaveLength(471);
   });
 
   it('targets bs v4 and carries a defaults tree per network', () => {
@@ -200,7 +200,7 @@ describe('settings', () => {
 
   it('gives every setting a default of its kind, with the expected kind counts', () => {
     const matching = settings.filter((setting) => defaultMatchesKind(setting.kind, setting.default));
-    expect(matching).toHaveLength(467);
+    expect(matching).toHaveLength(471);
     expect(countBy(settings.map((setting) => setting.kind))).toEqual(EXPECTED_KIND_COUNTS);
   });
 

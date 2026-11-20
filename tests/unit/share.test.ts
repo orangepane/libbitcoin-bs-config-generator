@@ -129,8 +129,8 @@ describe('decodeSettings', () => {
     const integer = decoded(legacy({ outbound: { connections: 8 } }));
     expect(integer.outbound.connections).toBe(8);
 
-    const fractional = decoded(legacy({ node: { minimum_fee_rate: 2.5 } }));
-    expect(fractional.node.minimum_fee_rate).toBe(2.5);
+    const fractional = decoded(legacy({ pool: { minimum_fee_rate: 2.5 } }));
+    expect(fractional.pool.minimum_fee_rate).toBe(2.5);
 
     const rejected = decoded(
       legacy({ bitcoin: { network: 'signet' }, outbound: { connections: 8.5 } }),

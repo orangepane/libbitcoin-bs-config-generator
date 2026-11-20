@@ -275,7 +275,6 @@
     "limited_blocks": false,
     "maximum_concurrency": 50000,
     "maximum_height": 0,
-    "minimum_fee_rate": 1e-06,
     "provide_blocks": true,
     "provide_filters": false,
     "provide_privacy": true,
@@ -287,6 +286,13 @@
     "thread_priority": true,
     "threads": 0,
     "use_gpu": true
+  },
+  "pool": {
+    "bytes_per_sigop": 20,
+    "coinbase_weight": 2000,
+    "maximum_chunk_depth": 25,
+    "maximum_outcomes": 1024,
+    "minimum_fee_rate": 1e-06
   },
   "network": {
     "blacklist": [],

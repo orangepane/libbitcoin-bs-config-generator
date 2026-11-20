@@ -10,9 +10,9 @@
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "4784e1f3462e52993e531e561ef97a2bb91a819810787cf022ee5e3c4dd6b03f",
-    "sectionCount": 44,
-    "settingCount": 467
+    "seedSha256": "3810f97bea9e43e4fecc929d5b303ac4474bbb395c046ad22c4e16a291638810",
+    "sectionCount": 45,
+    "settingCount": 471
   },
   "sections": {
     "folders": {
@@ -2353,16 +2353,6 @@
           "emit": "whenChanged",
           "min": 0
         },
-        "minimum_fee_rate": {
-          "key": "minimum_fee_rate",
-          "label": "Minimum Fee Rate",
-          "help": "Minimum fee rate for non-conflicting tx acceptance.",
-          "tier": "advanced",
-          "kind": "decimal",
-          "default": 0.000001,
-          "emit": "whenChanged",
-          "min": 0
-        },
         "provide_blocks": {
           "key": "provide_blocks",
           "label": "Provide Blocks",
@@ -2467,6 +2457,64 @@
           "kind": "boolean",
           "default": true,
           "emit": "whenChanged"
+        }
+      }
+    },
+    "pool": {
+      "key": "pool",
+      "title": "Pool",
+      "summary": "Which transactions the node accepts into its pool, and the shape of the templates it builds.",
+      "tier": "essential",
+      "settings": {
+        "bytes_per_sigop": {
+          "key": "bytes_per_sigop",
+          "label": "Bytes Per Sigop",
+          "help": "Virtual bytes charged per signature operation.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 20,
+          "emit": "whenChanged",
+          "min": 0
+        },
+        "coinbase_weight": {
+          "key": "coinbase_weight",
+          "label": "Coinbase Weight",
+          "help": "Declared weight of the miner's coinbase transaction.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 2000,
+          "emit": "whenChanged",
+          "min": 0
+        },
+        "maximum_chunk_depth": {
+          "key": "maximum_chunk_depth",
+          "label": "Maximum Chunk Depth",
+          "help": "Maximum ancestor depth of a block template chunk.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 25,
+          "emit": "whenChanged",
+          "min": 0
+        },
+        "maximum_outcomes": {
+          "key": "maximum_outcomes",
+          "label": "Maximum Outcomes",
+          "help": "Maximum conflict outcomes evaluated to accept a transaction.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 1024,
+          "emit": "whenChanged",
+          "min": 0
+        },
+        "minimum_fee_rate": {
+          "key": "minimum_fee_rate",
+          "label": "Minimum Fee Rate",
+          "help": "Minimum fee rate for non-conflicting tx acceptance.",
+          "tier": "advanced",
+          "kind": "decimal",
+          "default": 0.000001,
+          "emit": "whenChanged",
+          "min": 0
         }
       }
     },

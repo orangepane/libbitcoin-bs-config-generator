@@ -1546,13 +1546,6 @@
       "control": "number",
       "min": 0
     },
-    "minimum_fee_rate": {
-      "name": "Minimum Fee Rate",
-      "description": "Minimum fee rate for non-conflicting tx acceptance.",
-      "default": 1e-06,
-      "control": "decimal",
-      "min": 0
-    },
     "provide_blocks": {
       "name": "Provide Blocks",
       "description": "Serve blocks to network connections.",
@@ -1621,6 +1614,46 @@
       "description": "Use the GPU where available.",
       "default": true,
       "control": "flag"
+    }
+  },
+  "pool": {
+    "section": "Pool",
+    "description": "Which transactions the node accepts into its pool, and the shape of the templates it builds.",
+    "advanced": false,
+    "bytes_per_sigop": {
+      "name": "Bytes Per Sigop",
+      "description": "Virtual bytes charged per signature operation.",
+      "default": 20,
+      "control": "number",
+      "min": 0
+    },
+    "coinbase_weight": {
+      "name": "Coinbase Weight",
+      "description": "Declared weight of the miner's coinbase transaction.",
+      "default": 2000,
+      "control": "number",
+      "min": 0
+    },
+    "maximum_chunk_depth": {
+      "name": "Maximum Chunk Depth",
+      "description": "Maximum ancestor depth of a block template chunk.",
+      "default": 25,
+      "control": "number",
+      "min": 0
+    },
+    "maximum_outcomes": {
+      "name": "Maximum Outcomes",
+      "description": "Maximum conflict outcomes evaluated to accept a transaction.",
+      "default": 1024,
+      "control": "number",
+      "min": 0
+    },
+    "minimum_fee_rate": {
+      "name": "Minimum Fee Rate",
+      "description": "Minimum fee rate for non-conflicting tx acceptance.",
+      "default": 1e-06,
+      "control": "decimal",
+      "min": 0
     }
   },
   "network": {
