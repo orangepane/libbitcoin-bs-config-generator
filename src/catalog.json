@@ -10,9 +10,9 @@
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "528d9daedbf0f09fa33a654dcdaa4014fd39439b5c66ef2c01e4c3649c3ea3be",
+    "seedSha256": "7f8e03415c9fdb90e175e4ef5b7191710f66cef0f077a240d6f22ae086a607e7",
     "sectionCount": 45,
-    "settingCount": 471
+    "settingCount": 478
   },
   "sections": {
     "folders": {
@@ -3337,6 +3337,15 @@
           "default": "",
           "emit": "whenChanged"
         },
+        "compression": {
+          "key": "compression",
+          "label": "Compression",
+          "help": "Compress response bodies as accepted by the request (gzip, deflate).",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": true,
+          "emit": "whenChanged"
+        },
         "connect_timeout_seconds": {
           "key": "connect_timeout_seconds",
           "label": "Connect Timeout Seconds",
@@ -3548,6 +3557,15 @@
           "tier": "advanced",
           "kind": "path",
           "default": "",
+          "emit": "whenChanged"
+        },
+        "compression": {
+          "key": "compression",
+          "label": "Compression",
+          "help": "Compress response bodies as accepted by the request (gzip, deflate).",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": true,
           "emit": "whenChanged"
         },
         "connect_timeout_seconds": {
@@ -3770,6 +3788,15 @@
           "tier": "advanced",
           "kind": "path",
           "default": "",
+          "emit": "whenChanged"
+        },
+        "compression": {
+          "key": "compression",
+          "label": "Compression",
+          "help": "Compress response bodies as accepted by the request (gzip, deflate).",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": true,
           "emit": "whenChanged"
         },
         "connect_timeout_seconds": {
@@ -4114,6 +4141,15 @@
           "default": "",
           "emit": "whenChanged"
         },
+        "compression": {
+          "key": "compression",
+          "label": "Compression",
+          "help": "Compress response bodies as accepted by the request (gzip, deflate).",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": true,
+          "emit": "whenChanged"
+        },
         "connect_timeout_seconds": {
           "key": "connect_timeout_seconds",
           "label": "Connect Timeout Seconds",
@@ -4336,6 +4372,15 @@
           "tier": "advanced",
           "kind": "path",
           "default": "",
+          "emit": "whenChanged"
+        },
+        "compression": {
+          "key": "compression",
+          "label": "Compression",
+          "help": "Compress http response bodies as accepted by the request (gzip, deflate).",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": true,
           "emit": "whenChanged"
         },
         "connect_timeout_seconds": {
@@ -4640,6 +4685,15 @@
           "default": "",
           "emit": "whenChanged"
         },
+        "compression": {
+          "key": "compression",
+          "label": "Compression",
+          "help": "Compress http response bodies as accepted by the request (gzip, deflate).",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": true,
+          "emit": "whenChanged"
+        },
         "connect_timeout_seconds": {
           "key": "connect_timeout_seconds",
           "label": "Connect Timeout Seconds",
@@ -4940,6 +4994,15 @@
           "tier": "advanced",
           "kind": "path",
           "default": "",
+          "emit": "whenChanged"
+        },
+        "compression": {
+          "key": "compression",
+          "label": "Compression",
+          "help": "Compress response bodies as accepted by the request (gzip, deflate).",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": true,
           "emit": "whenChanged"
         },
         "connect_timeout_seconds": {

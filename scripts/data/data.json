@@ -2206,6 +2206,12 @@
       "default": "",
       "control": "path"
     },
+    "compression": {
+      "name": "Compression",
+      "description": "Compress response bodies as accepted by the request (gzip, deflate).",
+      "default": true,
+      "control": "flag"
+    },
     "connect_timeout_seconds": {
       "name": "Connect Timeout Seconds",
       "description": "The time limit for connection establishment (0 uses the network setting).",
@@ -2345,6 +2351,12 @@
       "description": "The path to the server certificate file (.PEM).",
       "default": "",
       "control": "path"
+    },
+    "compression": {
+      "name": "Compression",
+      "description": "Compress response bodies as accepted by the request (gzip, deflate).",
+      "default": true,
+      "control": "flag"
     },
     "connect_timeout_seconds": {
       "name": "Connect Timeout Seconds",
@@ -2491,6 +2503,12 @@
       "description": "The path to the server certificate file (.PEM).",
       "default": "",
       "control": "path"
+    },
+    "compression": {
+      "name": "Compression",
+      "description": "Compress response bodies as accepted by the request (gzip, deflate).",
+      "default": true,
+      "control": "flag"
     },
     "connect_timeout_seconds": {
       "name": "Connect Timeout Seconds",
@@ -2718,6 +2736,12 @@
       "default": "",
       "control": "path"
     },
+    "compression": {
+      "name": "Compression",
+      "description": "Compress response bodies as accepted by the request (gzip, deflate).",
+      "default": true,
+      "control": "flag"
+    },
     "connect_timeout_seconds": {
       "name": "Connect Timeout Seconds",
       "description": "The time limit for connection establishment (0 uses the network setting).",
@@ -2865,6 +2889,12 @@
       "description": "The path to the server certificate file (.PEM).",
       "default": "",
       "control": "path"
+    },
+    "compression": {
+      "name": "Compression",
+      "description": "Compress http response bodies as accepted by the request (gzip, deflate).",
+      "default": true,
+      "control": "flag"
     },
     "connect_timeout_seconds": {
       "name": "Connect Timeout Seconds",
@@ -3067,6 +3097,12 @@
       "default": "",
       "control": "path"
     },
+    "compression": {
+      "name": "Compression",
+      "description": "Compress http response bodies as accepted by the request (gzip, deflate).",
+      "default": true,
+      "control": "flag"
+    },
     "connect_timeout_seconds": {
       "name": "Connect Timeout Seconds",
       "description": "The time limit for connection establishment (0 uses the network setting).",
@@ -3267,6 +3303,12 @@
       "description": "The path to the server certificate file (.PEM).",
       "default": "",
       "control": "path"
+    },
+    "compression": {
+      "name": "Compression",
+      "description": "Compress response bodies as accepted by the request (gzip, deflate).",
+      "default": true,
+      "control": "flag"
     },
     "connect_timeout_seconds": {
       "name": "Connect Timeout Seconds",
