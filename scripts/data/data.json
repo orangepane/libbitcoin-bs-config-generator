@@ -1194,6 +1194,7 @@
         "mainnet": "Main Network",
         "testnet3": "Test Network 3",
         "testnet4": "Test Network 4",
+        "testnet5": "Test Network 5",
         "signet": "Signed Test Network",
         "regtest": "Regression Test Network"
       },
@@ -1203,6 +1204,7 @@
         "Mainnet [mainnet]",
         "Testnet3 [testnet3]",
         "Testnet4 [testnet4]",
+        "Testnet5 [testnet5]",
         "Signet [signet]",
         "Regtest [regtest]"
       ]

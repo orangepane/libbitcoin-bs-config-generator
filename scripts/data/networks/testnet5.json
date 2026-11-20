@@ -1,0 +1,105 @@
+{
+  "__meta": {
+    "network": "testnet5",
+    "source": "bs v4.0.3711 (d00f0da0), -n testnet5 -s",
+    "note": "Settings in which this network differs from the mainnet defaults, as bs prints them."
+  },
+  "admin": {
+    "bind": [
+      "127.0.0.1:58080"
+    ]
+  },
+  "bitcoin": {
+    "network": "testnet5",
+    "bip16_activation_time": 1329264000,
+    "bip34_activation_sample": 0,
+    "bip34_activation_threshold": 0,
+    "bip34_enforcement_threshold": 0,
+    "bip34_freeze": 0,
+    "bip54_coinbase_start": 4294967295,
+    "bip54_sigops_start": 4294967295,
+    "bip54_timespan_start": 4294967295,
+    "bip54_timewarp_start": 4294967295,
+    "bip54_txsize_start": 4294967295,
+    "bip65_freeze": 0,
+    "bip66_freeze": 0,
+    "bip9_activation_period": 0,
+    "bip9_bit0_start": 4294967295,
+    "bip9_bit0_threshold": 0,
+    "bip9_bit0_timeout": 0,
+    "bip9_bit1_start": 4294967295,
+    "bip9_bit1_threshold": 0,
+    "bip9_bit1_timeout": 0,
+    "bip9_bit2_activation_height": 0,
+    "bip9_bit2_speedy_trial": false,
+    "bip9_bit2_start": 4294967295,
+    "bip9_bit2_threshold": 0,
+    "bip9_bit2_timeout": 0,
+    "checkpoint": "00000000000008c1637e7d3252dc1c333d4546fd6fff6a474b200d674a91d497:0",
+    "genesis_block": "00c0302200000000000000000000000000000000000000000000000000000000000000008de2a6b556ecb56779c34481ede767f09b2ae214f37ab1ad34085b5cb699588c91ebf76affff0f1a31913d650101000000010000000000000000000000000000000000000000000000000000000000000000ffffffff5b04ffff001d01044c52323032362d31312d3134203937353734342030303030303030303030303030303030303030313233653236383165326638326163646362393433306131356565633234636338356234303036393164343739ffffffff0100f2052a010000000a6a0895ebf76a0200000000000000",
+    "milestone": "00000000000008c1637e7d3252dc1c333d4546fd6fff6a474b200d674a91d497:0",
+    "minimum_work": "0000000000000000000000000000000000000000000000000000000000000000",
+    "proof_of_work_limit": 437256191
+  },
+  "peer": {
+    "identifier": 1163282758
+  },
+  "wallet": {
+    "hd_private_prefix": 70615956,
+    "hd_public_prefix": 70617039,
+    "p2kh_prefix": 111,
+    "p2sh_prefix": 196,
+    "silent_prefix": "tsp",
+    "wif_prefix": 239,
+    "witness_prefix": "tb"
+  },
+  "inbound": {
+    "bind": "0.0.0.0:18353"
+  },
+  "outbound": {
+    "seed": [],
+    "connect_batch_size": 10,
+    "connections": 50
+  },
+  "node": {
+    "maximum_concurrency": 100000
+  },
+  "table.header": {
+    "expected": 156456,
+    "size": 17835984
+  },
+  "table.txs": {
+    "buckets": 150001,
+    "size": 604424
+  },
+  "table.tx": {
+    "expected": 14810011,
+    "size": 9478407
+  },
+  "table.ins": {
+    "expected": 33127580,
+    "size": 17226342
+  },
+  "table.outs": {
+    "expected": 57089349,
+    "size": 5138041
+  },
+  "table.input": {
+    "size": 87852864
+  },
+  "table.output": {
+    "size": 20343818
+  },
+  "table.candidate": {
+    "buckets": 150001
+  },
+  "table.confirmed": {
+    "buckets": 150001
+  },
+  "table.state": {
+    "buckets": 150001
+  },
+  "table.scan": {
+    "buckets": 150001
+  }
+}

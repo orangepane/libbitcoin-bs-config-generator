@@ -27,8 +27,8 @@ function emitted (settings: Settings, network: string): string[] {
 }
 
 describe('network defaults', () => {
-  it('covers the five networks bs runs', () => {
-    expect(NETWORKS).toEqual(['mainnet', 'testnet3', 'testnet4', 'signet', 'regtest']);
+  it('covers the six networks bs runs', () => {
+    expect(NETWORKS).toEqual(['mainnet', 'testnet3', 'testnet4', 'testnet5', 'signet', 'regtest']);
   });
 
   it('carries each network its own chain parameters', () => {
@@ -36,6 +36,17 @@ describe('network defaults', () => {
     expect(defaultsFor(catalog, 'testnet4').bitcoin.milestone).toContain(':123613');
     expect(defaultsFor(catalog, 'regtest').bitcoin.milestone).toContain(':0');
     expect(defaultsFor(catalog, 'mainnet').bitcoin.network).toBe('mainnet');
+  });
+
+  it('carries testnet5 the chain it names, and no seeds', () => {
+    const testnet5 = defaultsFor(catalog, 'testnet5');
+
+    expect(testnet5.bitcoin.network).toBe('testnet5');
+    expect(testnet5.bitcoin.milestone).toContain(':0');
+    expect(testnet5.bitcoin.proof_of_work_limit).toBe(437256191);
+    expect(testnet5.inbound.bind).toEqual(['0.0.0.0:18353']);
+    // bs ships no testnet5 seeds; empty is the network's list, not mainnet's eight.
+    expect(testnet5.outbound.seed).toEqual([]);
   });
 
   it('answers every network, including one it has no file for', () => {

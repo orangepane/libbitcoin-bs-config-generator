@@ -31,8 +31,8 @@ surface and links back there for depth.
 - Shares a configuration as a link: your choices travel in the URL fragment, so
   the reader's own draft is never replaced without their action.
 
-The defaults follow the selected network: mainnet, testnet3, testnet4, signet or
-regtest. Each set comes from the values `bs` applies for that chain, and the file
+The defaults follow the selected network: mainnet, testnet3, testnet4, testnet5,
+signet or regtest. Each set comes from the values `bs` applies for that chain, and the file
 always names the network, because a file that does not is read as mainnet.
 
 ## Run it locally

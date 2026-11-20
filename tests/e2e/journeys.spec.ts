@@ -115,7 +115,7 @@ test('the artifact is reachable on a phone', async ({ page }) => {
 // The network is the frame: a file always names it, and a file this tool wrote
 // must come back unchanged. Importing is where a wrong baseline hides, because
 // nothing on screen looks wrong until the next download.
-const NETWORKS = ['mainnet', 'testnet3', 'testnet4', 'signet', 'regtest'];
+const NETWORKS = ['mainnet', 'testnet3', 'testnet4', 'testnet5', 'signet', 'regtest'];
 
 async function downloadText (page) {
   const downloaded = page.waitForEvent('download');

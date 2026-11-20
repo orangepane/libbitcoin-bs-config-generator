@@ -2,6 +2,7 @@ import regtestJson from '../../scripts/data/networks/regtest.json';
 import signetJson from '../../scripts/data/networks/signet.json';
 import testnet3Json from '../../scripts/data/networks/testnet3.json';
 import testnet4Json from '../../scripts/data/networks/testnet4.json';
+import testnet5Json from '../../scripts/data/networks/testnet5.json';
 import type { Catalog } from '../catalog';
 import { getDefaults, mixDefaults } from './defaults';
 import type { ConfigValue, Settings, SparseSettings } from './types';
@@ -22,12 +23,13 @@ function overridesOf (file: NetworkFile): SparseSettings {
 const OVERRIDES: Record<string, SparseSettings> = {
   testnet3: overridesOf(testnet3Json as NetworkFile),
   testnet4: overridesOf(testnet4Json as NetworkFile),
+  testnet5: overridesOf(testnet5Json as NetworkFile),
   signet: overridesOf(signetJson as NetworkFile),
   regtest: overridesOf(regtestJson as NetworkFile),
 };
 
 /** The networks the catalog carries defaults for, mainnet first. */
-export const NETWORKS = ['mainnet', 'testnet3', 'testnet4', 'signet', 'regtest'];
+export const NETWORKS = ['mainnet', 'testnet3', 'testnet4', 'testnet5', 'signet', 'regtest'];
 
 const cache = new Map<string, Settings>();
 
