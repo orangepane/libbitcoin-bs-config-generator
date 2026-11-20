@@ -22,8 +22,8 @@
     "source": "https://libbitcoin.org/configuration/reference.html",
     "snapshot": "2026-11-06",
     "verifiedAgainst": {
-      "date": "2026-11-12",
-      "serverCommit": "f475369b"
+      "date": "2026-11-20",
+      "serverCommit": "d00f0da0"
     }
   },
   "folders": {

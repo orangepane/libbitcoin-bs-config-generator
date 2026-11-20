@@ -5,12 +5,12 @@
     "referenceUrl": "https://libbitcoin.org/configuration/reference.html",
     "snapshot": "2026-11-06",
     "verifiedAgainst": {
-      "date": "2026-11-12",
-      "serverCommit": "f475369b"
+      "date": "2026-11-20",
+      "serverCommit": "d00f0da0"
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "dfe06c242b09a21f080a63509bfcfcdfc2a068527fdb638c0fda94fd277ef385",
+    "seedSha256": "8a5a23298226b0d2d5919649318d376f1b6781761170bc0aeeb652c4257de714",
     "sectionCount": 45,
     "settingCount": 478
   },
