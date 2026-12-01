@@ -5,7 +5,51 @@ tags. An entry is written at merge time from the ticked checklist, so it describ
 shipped. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Nothing is published to
 a registry, so the number exists for the deploy record and for references such as "as of v0.2.0".
 
-## 0.2.0 — 2026-11-08
+## 0.3.0 - 2026-12-01
+
+### Added
+
+- `[stratum_v1]` and `[stratum_v2]`, the two mining servers `bs` serves: 66 settings, both
+  modelled as services so the exposure warning covers them. The v2 Noise keys are fields only,
+  and `noise_secret` and `noise_authority` are marked secret.
+- `advertise` on the eight HTTP services and both strata; `host`, `origin` and
+  `allow_opaque_origin` on Electrum, Sparrow and Stratum v1; `trust_blocks` on bitcoind and btcd;
+  `enable_utxo` on bitcoind and btcd; `maximum_history` on admin, bitcoind and native;
+  `node.fee_filter_minutes`; `relay_slots` and `request_mempool` on manual; `relay_slots` on
+  outbound; `maximum_requests` and `request_timeout_seconds` on peer; `log.thread_priority`.
+- Seven `pool` template settings: `coinbase_sigops`, `cutoff_rate`, `estimate_cache_seconds`,
+  `estimate_room`, `template_fee_increase`, `template_interval_seconds`, `thread_priority`.
+- `bitcoin.bip9_bit3_*`: the five settings for the deployment that replaced the bip54 flags.
+
+### Changed
+
+- Defaults follow the `v4.0.4132` build: `admin.inactivity_minutes` and `expiration_minutes` are
+  `0`, `admin.maximum_backlog` is 1 GiB, `inbound.connections` is 200, every network gains the
+  `carmine` and `wormer` seeds, testnet5 runs 5 outbound connections with no batch, the signet
+  table sizes are the larger set, and `table.scan.buckets` is `0`.
+- The README now says "When `bs` declares a new setting", because the pin names a build, not a
+  release.
+
+### Removed
+
+- The 25 `bitcoin.bip54_*` settings, which `bs` no longer declares.
+
+### Fixed
+
+- Regtest no longer inherits mainnet's checkpoints or its seed list.
+
+### Notes
+
+- Pinned to `libbitcoin-server` `2eeaf6b6` (`v4.0.4132`), a CI build with no release body. The
+  library tags are system `v4.0.10660`, database `v4.0.5015`, network `v4.0.7639` and node
+  `v4.0.4559`, read from the build's own version output. Values came from `bs -n <net> -s` on
+  that build for all six networks.
+- 558 settings across 47 sections.
+- The build prints a reference placeholder for `stratum_v2.noise_authority_key` and
+  `noise_certificate` while its help and its source default both say none; the catalog ships
+  empty, following the source.
+
+## 0.2.0 - 2026-11-08
 
 ### Fixed
 
@@ -55,7 +99,7 @@ a registry, so the number exists for the deploy record and for references such a
   five services and prints stale version strings, so it is not a source for either.
 - 462 settings across 43 sections.
 
-## 0.1.0 — 2026-11-07
+## 0.1.0 - 2026-11-07
 
 ### Added
 
