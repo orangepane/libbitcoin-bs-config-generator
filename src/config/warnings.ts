@@ -8,6 +8,8 @@ import type { ConfigValue, Settings, UnknownEntry, Warning } from './types';
 // `bs` that the generated catalog cannot carry.
 
 const WALLET_SERVICES = ['electrum', 'sparrow', 'esplora'];
+/** The two mining servers. Their coinbase pays the address each one names. */
+const STRATUM_SECTIONS = ['stratum_v1', 'stratum_v2'];
 const FILTER_TABLES = ['table.filter_bk', 'table.filter_tx'];
 /** A login the service checks. CurveZMQ authenticates with a key pair instead. */
 const CREDENTIAL_KEYS = ['credential', 'password'];
@@ -219,6 +221,33 @@ function addressIndexDisabled (settings: Settings, catalog: Catalog): Warning[] 
   }];
 }
 
+/**
+ * A Stratum server that accepts miners with no address to pay: the coinbase it
+ * builds then has no address in it.
+ */
+function stratumWithoutPayout (settings: Settings, catalog: Catalog): Warning[] {
+  const warnings: Warning[] = [];
+
+  for (const key of STRATUM_SECTIONS) {
+    const section = catalog.sections[key];
+    if (section === undefined) continue;
+    if (serviceBinds(settings, section).length === 0) continue;
+    if (!isUnset(valueAt(settings, key, 'payout_address'))) continue;
+
+    warnings.push({
+      id: 'stratum-without-payout',
+      severity: 'notice',
+      section: key,
+      key: 'payout_address',
+      message:
+        `${key}.bind is set, but ${key}.payout_address is empty, so the coinbase it builds has no address to pay. ` +
+        `Set ${key}.payout_address to the address that should be paid for the blocks it submits.`,
+    });
+  }
+
+  return warnings;
+}
+
 function fixedAtCreation (
   settings: Settings,
   defaults: Settings,
@@ -386,6 +415,7 @@ export function evaluateWarnings (
     ...milestoneWithMaximumHeight(settings, defaults),
     ...filtersWithoutBuckets(settings),
     ...addressIndexDisabled(settings, catalog),
+    ...stratumWithoutPayout(settings, catalog),
     ...outOfRange(settings, catalog),
     ...fixedAtCreation(settings, defaults, catalog),
     ...unknownRejected(unknown, catalog),

@@ -14,6 +14,8 @@ a registry, so the number exists for the deploy record and for references such a
   matches keeps its On/Off chip while the search is up.
 - New Mining server preset: both Stratum servers listen on loopback. `payout_address` on each, and
   the Noise keys on v2, still need filling in.
+- Switching on a Stratum server with no `payout_address` now gets a note saying the coinbase it
+  builds has no address to pay.
 
 ### Removed
 

@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import catalogJson from '../../src/catalog.json';
 import { validateCatalog } from '../../src/catalog.schema';
 import { getDefaults, mixDefaults } from '../../src/config/defaults';
+import { applyPreset, presetById } from '../../src/config/presets';
 import { alerts, evaluateWarnings } from '../../src/config/warnings';
 import type { Catalog } from '../../src/catalog.schema';
 import type { ConfigValue, Settings, UnknownEntry, Warning } from '../../src/config/types';
@@ -24,6 +25,7 @@ const KNOWN_IDS = [
   'milestone-with-maximum-height',
   'filters-without-buckets',
   'address-index-disabled',
+  'stratum-without-payout',
   'fixed-at-creation',
   'unknown-key-rejected',
   'unknown-section-rejected',
@@ -334,10 +336,44 @@ describe('fixed-at-creation', () => {
   });
 });
 
+describe('stratum-without-payout', () => {
+  it('notices a stratum server that is on with no payout address', () => {
+    const settings = withChanges({ stratum_v1: { bind: ['127.0.0.1'] } });
+
+    expect(ids(evaluateWarnings(settings, defaults, catalog))).toContain('stratum-without-payout');
+  });
+
+  it('notices both servers after the mining preset', () => {
+    const preset = presetById('mining-server');
+    expect(preset).toBeDefined();
+    if (preset === undefined) return;
+
+    const settings = applyPreset(defaults, preset);
+    const fired = ids(evaluateWarnings(settings, defaults, catalog)).filter(
+      (id) => id === 'stratum-without-payout',
+    );
+
+    expect(fired).toHaveLength(2);
+  });
+
+  it('stays quiet once the address is set', () => {
+    const settings = withChanges({
+      stratum_v2: { bind: ['127.0.0.1'], payout_address: 'bc1qexample' },
+    });
+
+    expect(ids(evaluateWarnings(settings, defaults, catalog))).not.toContain('stratum-without-payout');
+  });
+
+  it('stays quiet when the server is off', () => {
+    expect(ids(evaluateWarnings(defaults, defaults, catalog))).not.toContain('stratum-without-payout');
+  });
+});
+
 describe('warning shape and purity', () => {
   const fixture = (): Settings => withChanges({
     bitcoin: { network: 'testnet3' },
     electrum: { bind: ['0.0.0.0:50001'] },
+    stratum_v1: { bind: ['127.0.0.1'] },
     node: { provide_filters: true, maximum_height: 800000 },
     'table.outs': { buckets: 0 },
   });
@@ -346,6 +382,7 @@ describe('warning shape and purity', () => {
     const fired = ids(evaluateWarnings(fixture(), defaults, catalog));
 
     expect(fired).toContain('interface-without-credentials');
+    expect(fired).toContain('stratum-without-payout');
     expect(fired).toContain('filters-without-buckets');
     expect(fired).toContain('address-index-disabled');
     expect(fired).toContain('fixed-at-creation');
