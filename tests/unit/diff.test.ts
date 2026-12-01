@@ -80,7 +80,7 @@ describe('diffEntries', () => {
 
   it('emits a changed boolean with the catalog comment', () => {
     const entries = diffEntries(
-      settingsWith({ bitcoin: { bip54_coinbase_speedy_trial: false } }),
+      settingsWith({ bitcoin: { bip9_bit3_speedy_trial: false } }),
       defaults,
       catalog,
     );
@@ -88,8 +88,8 @@ describe('diffEntries', () => {
     expect(entries).toHaveLength(1);
     const [entry] = entries;
     expect(entry.value).toBe(false);
-    expect(entry.lines).toEqual(['bip54_coinbase_speedy_trial = false']);
-    expect(entry.comment).toBe('Check the BIP54 coinbase threshold before timeout (speedy trial).');
+    expect(entry.lines).toEqual(['bip9_bit3_speedy_trial = false']);
+    expect(entry.comment).toBe('Check the bip9 bit3 threshold before timeout (speedy trial).');
     expect(entry.tier).toBe('advanced');
     expect(entry.changed).toBe(true);
     // Chain parameters are captured when the store is created.
@@ -150,7 +150,7 @@ describe('diffEntries', () => {
         node: { maximum_height: 840000 },
         bitcoin: {
           milestone: '0000000000000000000000000000000000000000000000000000000000000000:1',
-          bip54_coinbase_speedy_trial: false,
+          bip9_bit3_speedy_trial: false,
         },
       }),
       defaults,
@@ -158,7 +158,7 @@ describe('diffEntries', () => {
     );
 
     expect(keys(entries)).toEqual([
-      'bitcoin.bip54_coinbase_speedy_trial',
+      'bitcoin.bip9_bit3_speedy_trial',
       'bitcoin.milestone',
       'node.maximum_height',
     ]);
@@ -212,14 +212,14 @@ describe('diffEntries', () => {
   it('keeps the typed value per entry', () => {
     const entries = diffEntries(
       settingsWith({
-        bitcoin: { bip54_coinbase_speedy_trial: false, network: 'signet' },
+        bitcoin: { bip9_bit3_speedy_trial: false, network: 'signet' },
         outbound: { connections: 8, seed: ['seed.one:8333'] },
       }),
       defaults,
       catalog,
     );
     const byKey = new Map(entries.map((entry) => [entry.key, entry.value]));
-    expect(byKey.get('bip54_coinbase_speedy_trial')).toBe(false);
+    expect(byKey.get('bip9_bit3_speedy_trial')).toBe(false);
     expect(byKey.get('network')).toBe('signet');
     expect(byKey.get('connections')).toBe(8);
     expect(byKey.get('seed')).toEqual(['seed.one:8333']);

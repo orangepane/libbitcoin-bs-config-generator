@@ -26,8 +26,8 @@ const EXPECTED_TIER_COUNTS: Record<string, number> = {
 };
 
 const EXPECTED_KIND_COUNTS: Record<Kind, number> = {
-  boolean: 88,
-  integer: 265,
+  boolean: 84,
+  integer: 249,
   decimal: 6,
   text: 35,
   path: 32,
@@ -113,11 +113,11 @@ function countBy<T extends string> (values: T[]): Record<string, number> {
 }
 
 describe('catalog meta', () => {
-  it('declares the 45 sections and 478 settings it actually carries', () => {
+  it('declares the 45 sections and 458 settings it actually carries', () => {
     expect(catalog.meta.sectionCount).toBe(45);
-    expect(catalog.meta.settingCount).toBe(478);
+    expect(catalog.meta.settingCount).toBe(458);
     expect(sections).toHaveLength(45);
-    expect(settings).toHaveLength(478);
+    expect(settings).toHaveLength(458);
   });
 
   it('prints sections in a deliberate order, [pool] after [node]', () => {
@@ -220,7 +220,7 @@ describe('settings', () => {
 
   it('gives every setting a default of its kind, with the expected kind counts', () => {
     const matching = settings.filter((setting) => defaultMatchesKind(setting.kind, setting.default));
-    expect(matching).toHaveLength(478);
+    expect(matching).toHaveLength(458);
     expect(countBy(settings.map((setting) => setting.kind))).toEqual(EXPECTED_KIND_COUNTS);
   });
 

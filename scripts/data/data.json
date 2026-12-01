@@ -843,176 +843,6 @@
       "control": "number",
       "min": 0
     },
-    "bip54_coinbase_activation_height": {
-      "name": "BIP54 Coinbase Activation Height",
-      "description": "The minimum BIP54 coinbase activation height.",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_coinbase_speedy_trial": {
-      "name": "BIP54 Coinbase Speedy Trial",
-      "description": "Check the BIP54 coinbase threshold before timeout (speedy trial).",
-      "default": true,
-      "control": "flag"
-    },
-    "bip54_coinbase_start": {
-      "name": "BIP54 Coinbase Start",
-      "description": "The median time past to start BIP54 coinbase signaling (4294967295 for always active).",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_coinbase_threshold": {
-      "name": "BIP54 Coinbase Threshold",
-      "description": "The signaling blocks per period to lock in BIP54 coinbase, zero to disable.",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_coinbase_timeout": {
-      "name": "BIP54 Coinbase Timeout",
-      "description": "The median time past to time out BIP54 coinbase signaling.",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_sigops_activation_height": {
-      "name": "BIP54 Sigops Activation Height",
-      "description": "The minimum BIP54 sigops activation height.",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_sigops_speedy_trial": {
-      "name": "BIP54 Sigops Speedy Trial",
-      "description": "Check the BIP54 sigops threshold before timeout (speedy trial).",
-      "default": true,
-      "control": "flag"
-    },
-    "bip54_sigops_start": {
-      "name": "BIP54 Sigops Start",
-      "description": "The median time past to start BIP54 sigops signaling (4294967295 for always active).",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_sigops_threshold": {
-      "name": "BIP54 Sigops Threshold",
-      "description": "The signaling blocks per period to lock in BIP54 sigops, zero to disable.",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_sigops_timeout": {
-      "name": "BIP54 Sigops Timeout",
-      "description": "The median time past to time out BIP54 sigops signaling.",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_timespan_activation_height": {
-      "name": "BIP54 Timespan Activation Height",
-      "description": "The minimum BIP54 timespan activation height.",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_timespan_speedy_trial": {
-      "name": "BIP54 Timespan Speedy Trial",
-      "description": "Check the BIP54 timespan threshold before timeout (speedy trial).",
-      "default": true,
-      "control": "flag"
-    },
-    "bip54_timespan_start": {
-      "name": "BIP54 Timespan Start",
-      "description": "The median time past to start BIP54 timespan signaling (4294967295 for always active).",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_timespan_threshold": {
-      "name": "BIP54 Timespan Threshold",
-      "description": "The signaling blocks per period to lock in BIP54 timespan, zero to disable.",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_timespan_timeout": {
-      "name": "BIP54 Timespan Timeout",
-      "description": "The median time past to time out BIP54 timespan signaling.",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_timewarp_activation_height": {
-      "name": "BIP54 Timewarp Activation Height",
-      "description": "The minimum BIP54 timewarp activation height.",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_timewarp_speedy_trial": {
-      "name": "BIP54 Timewarp Speedy Trial",
-      "description": "Check the BIP54 timewarp threshold before timeout (speedy trial).",
-      "default": true,
-      "control": "flag"
-    },
-    "bip54_timewarp_start": {
-      "name": "BIP54 Timewarp Start",
-      "description": "The median time past to start BIP54 timewarp signaling (4294967295 for always active).",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_timewarp_threshold": {
-      "name": "BIP54 Timewarp Threshold",
-      "description": "The signaling blocks per period to lock in BIP54 timewarp, zero to disable.",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_timewarp_timeout": {
-      "name": "BIP54 Timewarp Timeout",
-      "description": "The median time past to time out BIP54 timewarp signaling.",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_txsize_activation_height": {
-      "name": "BIP54 Tx Size Activation Height",
-      "description": "The minimum BIP54 tx size activation height.",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_txsize_speedy_trial": {
-      "name": "BIP54 Tx Size Speedy Trial",
-      "description": "Check the BIP54 tx size threshold before timeout (speedy trial).",
-      "default": true,
-      "control": "flag"
-    },
-    "bip54_txsize_start": {
-      "name": "BIP54 Tx Size Start",
-      "description": "The median time past to start BIP54 tx size signaling (4294967295 for always active).",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_txsize_threshold": {
-      "name": "BIP54 Tx Size Threshold",
-      "description": "The signaling blocks per period to lock in BIP54 tx size, zero to disable.",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
-    "bip54_txsize_timeout": {
-      "name": "BIP54 Tx Size Timeout",
-      "description": "The median time past to time out BIP54 tx size signaling.",
-      "default": 0,
-      "control": "number",
-      "min": 0
-    },
     "bip65_freeze": {
       "name": "BIP65 Freeze",
       "description": "The block height to freeze the BIP65 softfork for BIP90.",
@@ -1135,6 +965,36 @@
       "default": 1628640000,
       "control": "number",
       "min": 0
+    },
+    "bip9_bit3_activation_height": {
+      "name": "BIP9 Bit3 Activation Height",
+      "description": "The minimum bip9 bit3 activation height.",
+      "default": 0,
+      "control": "number"
+    },
+    "bip9_bit3_speedy_trial": {
+      "name": "BIP9 Bit3 Speedy Trial",
+      "description": "Check the bip9 bit3 threshold before timeout (speedy trial).",
+      "default": true,
+      "control": "flag"
+    },
+    "bip9_bit3_start": {
+      "name": "BIP9 Bit3 Start",
+      "description": "The median time past to start bip9 bit3 signaling, 4294967295 for always active.",
+      "default": 0,
+      "control": "number"
+    },
+    "bip9_bit3_threshold": {
+      "name": "BIP9 Bit3 Threshold",
+      "description": "The signaling blocks per period to lock in bip9 bit3, zero to disable.",
+      "default": 0,
+      "control": "number"
+    },
+    "bip9_bit3_timeout": {
+      "name": "BIP9 Bit3 Timeout",
+      "description": "The median time past to time out bip9 bit3 signaling.",
+      "default": 0,
+      "control": "number"
     },
     "block_spacing_seconds": {
       "name": "Block Spacing Seconds",
