@@ -57,6 +57,8 @@
   },
   "outbound": {
     "seed": [
+      "carmine.libbitcoin.net:48333",
+      "wormer.libbitcoin.net:48333",
       "seed.testnet4.bitcoin.sprovoost.nl:48333",
       "seed.testnet4.wiz.biz:48333"
     ],
@@ -101,7 +103,5 @@
   "table.state": {
     "buckets": 150001
   },
-  "table.scan": {
-    "buckets": 150001
-  }
+  "table.scan": {}
 }

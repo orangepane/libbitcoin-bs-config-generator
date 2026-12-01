@@ -16,11 +16,6 @@
     "bip34_activation_threshold": 0,
     "bip34_enforcement_threshold": 0,
     "bip34_freeze": 100000000,
-    "bip54_coinbase_start": 4294967295,
-    "bip54_sigops_start": 4294967295,
-    "bip54_timespan_start": 4294967295,
-    "bip54_timewarp_start": 4294967295,
-    "bip54_txsize_start": 4294967295,
     "bip65_freeze": 1351,
     "bip66_freeze": 1251,
     "bip9_activation_period": 0,
@@ -41,7 +36,8 @@
     "proof_of_work_limit": 545259519,
     "retargeting_interval_seconds": 86400,
     "subsidy_interval": 150,
-    "checkpoint": []
+    "checkpoint": [],
+    "bip9_bit3_start": 4294967295
   },
   "forks": {
     "retarget": false
@@ -63,7 +59,8 @@
   },
   "outbound": {
     "connections": 0,
-    "host_pool_capacity": 0
+    "host_pool_capacity": 0,
+    "seed": []
   },
   "table.header": {
     "expected": 10000,
@@ -100,7 +97,5 @@
   "table.state": {
     "buckets": 10001
   },
-  "table.scan": {
-    "buckets": 10001
-  }
+  "table.scan": {}
 }

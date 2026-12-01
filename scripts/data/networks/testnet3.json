@@ -50,6 +50,8 @@
   },
   "outbound": {
     "seed": [
+      "carmine.libbitcoin.net:18333",
+      "wormer.libbitcoin.net:18333",
       "testnet-seed.bitcoin.jonasschnelli.ch:18333",
       "seed.tbtc.petertodd.net:18333",
       "seed.testnet.bitcoin.sprovoost.nl:18333"
@@ -95,7 +97,5 @@
   "table.state": {
     "buckets": 5100001
   },
-  "table.scan": {
-    "buckets": 5100001
-  }
+  "table.scan": {}
 }

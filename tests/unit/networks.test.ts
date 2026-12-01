@@ -43,15 +43,19 @@ describe('network defaults', () => {
     expect(defaultsFor(catalog, 'testnet4').bitcoin.checkpoint).not.toEqual([]);
   });
 
-  it('carries testnet5 the chain it names, and no seeds', () => {
+  it('carries testnet5 the chain it names, and its own seeds', () => {
     const testnet5 = defaultsFor(catalog, 'testnet5');
 
     expect(testnet5.bitcoin.network).toBe('testnet5');
     expect(testnet5.bitcoin.milestone).toContain(':0');
     expect(testnet5.bitcoin.proof_of_work_limit).toBe(437256191);
     expect(testnet5.inbound.bind).toEqual(['0.0.0.0:18353']);
-    // bs ships no testnet5 seeds; empty is the network's list, not mainnet's eight.
-    expect(testnet5.outbound.seed).toEqual([]);
+    // bs ships testnet5 two seeds on its own port, never mainnet's.
+    expect(testnet5.outbound.seed).toEqual([
+      'carmine.libbitcoin.net:18353',
+      'wormer.libbitcoin.net:18353',
+    ]);
+    expect(testnet5.outbound.connections).toBe(5);
   });
 
   it('answers every network, including one it has no file for', () => {

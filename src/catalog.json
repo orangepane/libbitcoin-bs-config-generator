@@ -10,7 +10,7 @@
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "b1bb9d3c29ccc940dfbcc1208aa85e6ff00c183877b468f4498087755166e847",
+    "seedSha256": "1f2cd252413fa61e66250b7c2044a583396fab76d9ba26b1309eb59aa7e4b719",
     "sectionCount": 47,
     "settingCount": 558
   },
@@ -931,7 +931,7 @@
           "help": "The number of buckets provisioned in the scan table head.",
           "tier": "table",
           "kind": "integer",
-          "default": 950001,
+          "default": 0,
           "emit": "whenChanged",
           "min": 0,
           "fixedAtCreation": true
@@ -2884,6 +2884,8 @@
           "tier": "advanced",
           "kind": "list",
           "default": [
+            "carmine.libbitcoin.net:8333",
+            "wormer.libbitcoin.net:8333",
             "seed.bitcoin.sipa.be:8333",
             "dnsseed.bluematt.me:8333",
             "seed.bitcoin.jonasschnelli.ch:8333",
@@ -2960,7 +2962,7 @@
           "help": "The target number of incoming network connections.",
           "tier": "essential",
           "kind": "integer",
-          "default": 100,
+          "default": 200,
           "emit": "whenChanged",
           "min": 0
         },
@@ -3336,7 +3338,7 @@
           "help": "The maximum connection duration.",
           "tier": "advanced",
           "kind": "integer",
-          "default": 60,
+          "default": 0,
           "emit": "whenChanged",
           "min": 0,
           "unit": "minutes"
@@ -3356,7 +3358,7 @@
           "help": "The idle timeout (HTTP keep-alive).",
           "tier": "advanced",
           "kind": "integer",
-          "default": 10,
+          "default": 0,
           "emit": "whenChanged",
           "min": 0,
           "unit": "minutes"
@@ -3386,7 +3388,7 @@
           "help": "The maximum write backlog of a channel.",
           "tier": "advanced",
           "kind": "integer",
-          "default": 10485760,
+          "default": 1073741824,
           "emit": "whenChanged",
           "min": 0
         },
