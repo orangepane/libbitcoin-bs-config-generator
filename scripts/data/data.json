@@ -3681,5 +3681,228 @@
       "default": 0.0,
       "control": "decimal"
     }
+  },
+  "stratum_v2": {
+    "section": "Stratum V2",
+    "description": "The Stratum v2 mining server, the shares it accepts and the blocks it submits.",
+    "advanced": false,
+    "advertise": {
+      "name": "Advertise",
+      "description": "The public [http|https://]host[:port] url, ws on its port, multiple allowed.",
+      "default": [],
+      "control": "list"
+    },
+    "allow_opaque_origin": {
+      "name": "Allow Opaque Origin",
+      "description": "Allow requests from opaque origin (see CORS).",
+      "default": false,
+      "control": "flag"
+    },
+    "authorize_timeout_seconds": {
+      "name": "Authorize Timeout Seconds",
+      "description": "The seconds to set up a connection and to open a channel.",
+      "default": 15,
+      "control": "number"
+    },
+    "bind": {
+      "name": "Bind",
+      "description": "IP address to bind, multiple allowed.",
+      "default": [],
+      "control": "list"
+    },
+    "cert_auth": {
+      "name": "Certificate Authentication",
+      "description": "The trusted client certificate directory (*.PEM), enables client authentication.",
+      "default": "",
+      "control": "path"
+    },
+    "cert_path": {
+      "name": "Certificate Path",
+      "description": "The path to the server certificate file (.PEM).",
+      "default": "",
+      "control": "path"
+    },
+    "check_blocks": {
+      "name": "Check Blocks",
+      "description": "Validate found blocks, otherwise organized as a milestone.",
+      "default": false,
+      "control": "flag"
+    },
+    "coinbase_tag": {
+      "name": "Coinbase Tag",
+      "description": "The text carried by the coinbase input script.",
+      "default": "",
+      "control": "text"
+    },
+    "compression": {
+      "name": "Compression",
+      "description": "Compress http response bodies as accepted by the request (gzip, deflate).",
+      "default": true,
+      "control": "flag"
+    },
+    "connect_timeout_seconds": {
+      "name": "Connect Timeout Seconds",
+      "description": "The time limit for connection establishment.",
+      "default": 0,
+      "control": "number"
+    },
+    "connections": {
+      "name": "Connections",
+      "description": "The required maximum number of connections.",
+      "default": 0,
+      "control": "number"
+    },
+    "credential": {
+      "name": "Credential",
+      "description": "The 'username:password' authorization (not secure), multiple allowed.",
+      "default": [],
+      "control": "list"
+    },
+    "expiration_minutes": {
+      "name": "Expiration Minutes",
+      "description": "The maximum connection duration.",
+      "default": 0,
+      "control": "number"
+    },
+    "extranonce_prefix_size": {
+      "name": "Extranonce Prefix Size",
+      "description": "The bytes of coinbase extranonce assigned to each channel.",
+      "default": 4,
+      "control": "number",
+      "min": 4
+    },
+    "extranonce_size": {
+      "name": "Extranonce Size",
+      "description": "The bytes of coinbase extranonce rolled by an extended channel miner.",
+      "default": 8,
+      "control": "number"
+    },
+    "host": {
+      "name": "Host",
+      "description": "The host name (http verification), multiple allowed.",
+      "default": [],
+      "control": "list"
+    },
+    "inactivity_minutes": {
+      "name": "Inactivity Minutes",
+      "description": "The idle timeout (http keep-alive).",
+      "default": 0,
+      "control": "number"
+    },
+    "key_pass": {
+      "name": "Key Pass",
+      "description": "The password to decrypt the server private key file (.PEM), optional.",
+      "default": "",
+      "control": "text"
+    },
+    "key_path": {
+      "name": "Key Path",
+      "description": "The path to the server private key file (.PEM).",
+      "default": "",
+      "control": "path"
+    },
+    "maximum_backlog": {
+      "name": "Maximum Backlog",
+      "description": "The maximum write backlog of a channel.",
+      "default": 1048576,
+      "control": "number"
+    },
+    "maximum_buffer": {
+      "name": "Maximum Buffer",
+      "description": "The maximum json response buffer size.",
+      "default": 65536,
+      "control": "number"
+    },
+    "maximum_channels": {
+      "name": "Maximum Channels",
+      "description": "The mining channels open on a connection.",
+      "default": 1024,
+      "control": "number",
+      "min": 1
+    },
+    "maximum_request": {
+      "name": "Maximum Request",
+      "description": "The maximum allowed request size.",
+      "default": 4000000,
+      "control": "number"
+    },
+    "minimum_buffer": {
+      "name": "Minimum Buffer",
+      "description": "The minimum retained read buffer size.",
+      "default": 4096,
+      "control": "number"
+    },
+    "minimum_difficulty": {
+      "name": "Minimum Difficulty",
+      "description": "The share difficulty floor of a channel.",
+      "default": 1.0,
+      "control": "decimal"
+    },
+    "noise_authority": {
+      "name": "Noise Authority",
+      "description": "The base58check Noise authority secret key that issues certificates.",
+      "default": "",
+      "control": "text"
+    },
+    "noise_authority_key": {
+      "name": "Noise Authority Key",
+      "description": "The base58check Noise authority public key that verifies the certificate.",
+      "default": "",
+      "control": "text"
+    },
+    "noise_certificate": {
+      "name": "Noise Certificate",
+      "description": "The base58check Noise certificate pre-issued by the authority.",
+      "default": "",
+      "control": "text"
+    },
+    "noise_secret": {
+      "name": "Noise Secret",
+      "description": "The base58check Noise static secret key.",
+      "default": "",
+      "control": "text"
+    },
+    "noise_validity_days": {
+      "name": "Noise Validity Days",
+      "description": "The days either side of issue that an issued certificate is valid.",
+      "default": 1,
+      "control": "number"
+    },
+    "origin": {
+      "name": "Origin",
+      "description": "The allowed origin (see CORS), multiple allowed.",
+      "default": [],
+      "control": "list"
+    },
+    "payout_address": {
+      "name": "Payout Address",
+      "description": "The address paid by the coinbase.",
+      "default": "",
+      "control": "text"
+    },
+    "rate_limit": {
+      "name": "Rate Limit",
+      "description": "The send rate limit in bytes per second.",
+      "default": 0,
+      "control": "number"
+    },
+    "safe": {
+      "name": "Safe",
+      "description": "IP address to secure bind (tls and/or Noise, detected), multiple allowed.",
+      "default": [],
+      "control": "list"
+    },
+    "share_interval_seconds": {
+      "name": "Share Interval Seconds",
+      "description": "The target seconds between shares of a channel.",
+      "default": 10,
+      "control": "number"
+    },
+    "start_difficulty": {
+      "name": "Start Difficulty",
+      "description": "The share difficulty of a new channel.",
+      "default": 0.0,
+      "control": "decimal"
+    }
   }
 }

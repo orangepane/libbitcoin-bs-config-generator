@@ -14,7 +14,7 @@ const OUT = 'src/catalog.json';
 
 const SERVICE_SECTIONS = new Set([
   'admin', 'native', 'bitcoind', 'zmq', 'btcd', 'electrum', 'sparrow', 'esplora',
-  'stratum_v1',
+  'stratum_v1', 'stratum_v2',
 ]);
 
 // Advanced settings promoted to Essentials.
@@ -48,7 +48,7 @@ const DERIVED = new Set([
   'table.pool.buckets', 'table.wtxid.buckets', 'table.strong.buckets',
 ]);
 
-const SECRET_KEYS = new Set(['password', 'key_pass', 'key', 'credential']);
+const SECRET_KEYS = new Set(['password', 'key_pass', 'key', 'credential', 'noise_secret', 'noise_authority']);
 
 const KIND = {
   flag: 'boolean',
