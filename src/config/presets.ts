@@ -6,8 +6,8 @@ import { mixDefaults } from './defaults';
 import bitcoindBackend from '../presets/bitcoind-backend.json';
 import explorerBackend from '../presets/explorer-backend.json';
 import genesisValidation from '../presets/genesis-validation.json';
-import localAdmin from '../presets/local-admin.json';
 import lowBandwidth from '../presets/low-bandwidth.json';
+import miningServer from '../presets/mining-server.json';
 import sparrowServer from '../presets/sparrow-server.json';
 import torPrivacy from '../presets/tor-privacy.json';
 import walletServer from '../presets/wallet-server.json';
@@ -42,11 +42,11 @@ export const PRESETS: Preset[] = [
     config: bitcoindBackend,
   },
   {
-    id: 'local-admin',
-    title: 'Local admin',
+    id: 'mining-server',
+    title: 'Mining server',
     rationale:
-      'Native REST on loopback, ten clients. Admin is already on loopback at the network\'s default port.',
-    config: localAdmin,
+      'Both Stratum servers, v1 and v2, accept miners on the local machine; set payout_address on each and the Noise keys on v2. Widen a bind to admit another host, or clear one to serve a single protocol.',
+    config: miningServer,
   },
   {
     id: 'tor-privacy',

@@ -166,7 +166,7 @@ test('a switch to another network writes only that network', async ({ page }) =>
 
 test('a file that names another network imports onto that network', async ({ page }) => {
   await page.getByRole('combobox').selectOption('regtest');
-  await page.getByRole('button', { name: 'Apply Local admin' }).click();
+  await page.getByRole('button', { name: 'Apply Mining server' }).click();
   const source = await downloadText(page);
 
   await page.goto('./');

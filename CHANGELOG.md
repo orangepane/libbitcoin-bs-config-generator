@@ -12,6 +12,12 @@ a registry, so the number exists for the deploy record and for references such a
 - Search reads section names too, so `stratum_v1` lists every stratum v1 setting, `strat`
   reaches both strata, and `stratum_v1.payout_address` finds that one row. A service card that
   matches keeps its On/Off chip while the search is up.
+- New Mining server preset: both Stratum servers listen on loopback. `payout_address` on each, and
+  the Noise keys on v2, still need filling in.
+
+### Removed
+
+- The Local admin preset is gone; Explorer backend still binds `native` to loopback.
 
 ## 0.3.0 - 2026-12-01
 

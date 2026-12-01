@@ -105,6 +105,14 @@ describe('buildArtifact text', () => {
     expect(buildArtifact(settings, defaults, catalog).text).toBe(golden('wallet-server.cfg'));
   });
 
+  it('writes both stratum sections for the mining preset', () => {
+    const preset = presetById('mining-server');
+    expect(preset).toBeDefined();
+    if (preset === undefined) return;
+    const settings = applyPreset(defaults, preset);
+    expect(buildArtifact(settings, defaults, catalog).text).toBe(golden('mining-server.cfg'));
+  });
+
   it('writes a non-mainnet network and changed values', () => {
     const settings = settingsWith({
       bitcoin: { network: 'testnet4' },

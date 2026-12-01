@@ -1,0 +1,14 @@
+{
+  "stratum_v1": {
+    "bind": [
+      "127.0.0.1"
+    ],
+    "connections": 100
+  },
+  "stratum_v2": {
+    "bind": [
+      "127.0.0.1"
+    ],
+    "connections": 100
+  }
+}
