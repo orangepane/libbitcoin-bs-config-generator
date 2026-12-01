@@ -38,6 +38,11 @@ describe('network defaults', () => {
     expect(defaultsFor(catalog, 'mainnet').bitcoin.network).toBe('mainnet');
   });
 
+  it('gives regtest no checkpoints, and leaves a testnet its own', () => {
+    expect(defaultsFor(catalog, 'regtest').bitcoin.checkpoint).toEqual([]);
+    expect(defaultsFor(catalog, 'testnet4').bitcoin.checkpoint).not.toEqual([]);
+  });
+
   it('carries testnet5 the chain it names, and no seeds', () => {
     const testnet5 = defaultsFor(catalog, 'testnet5');
 

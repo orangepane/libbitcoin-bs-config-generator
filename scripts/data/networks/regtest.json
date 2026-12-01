@@ -40,7 +40,8 @@
     "minimum_work": "0000000000000000000000000000000000000000000000000000000000000000",
     "proof_of_work_limit": 545259519,
     "retargeting_interval_seconds": 86400,
-    "subsidy_interval": 150
+    "subsidy_interval": 150,
+    "checkpoint": []
   },
   "forks": {
     "retarget": false
