@@ -79,6 +79,69 @@ describe('SettingsList', () => {
     expect(row(container, 'outbound', 'socks')).not.toBeNull();
   });
 
+  // "difficulty" and "coinbase" hit rows; "stratum" names the two sections.
+  it.each(['stratum', 'difficulty', 'coinbase'])(
+    'brings up both stratum headings for %s',
+    (search) => {
+      const { container } = render(<Harness initial={clone(defaults)} search={search} />);
+
+      for (const section of ['stratum_v1', 'stratum_v2']) {
+        expect(container.querySelector(`[data-section="${section}"]`), section).not.toBeNull();
+      }
+    },
+  );
+
+  it('shows a section whole when only its own name matches', () => {
+    const { container } = render(<Harness initial={clone(defaults)} search="stratum" />);
+
+    // No stratum setting names stratum; the heading match carries every row.
+    expect(row(container, 'stratum_v1', 'bind')).not.toBeNull();
+    expect(row(container, 'stratum_v1', 'coinbase_tag')).not.toBeNull();
+    expect(row(container, 'stratum_v2', 'noise_secret')).not.toBeNull();
+    expect(container.querySelector('[data-section="electrum"]')).toBeNull();
+  });
+
+  // A section matches by a word of its title, so a prefix works and a summary word does not.
+  it('matches a title word by prefix and ignores the summary', () => {
+    expect(
+      render(<Harness initial={clone(defaults)} search="strat" />).container.querySelector(
+        '[data-section="stratum_v1"]',
+      ),
+    ).not.toBeNull();
+
+    // "mining" appears only in the strata summaries, which take no part.
+    const prose = render(<Harness initial={clone(defaults)} search="mining" />).container;
+    expect(prose.querySelector('[data-section="stratum_v1"]')).toBeNull();
+
+    // "tor" is inside "Store", so the word boundary keeps 26 store tables out.
+    const tables = render(<Harness initial={clone(defaults)} search="tor" />).container;
+    expect(tables.querySelector('[data-section^="table."]')).toBeNull();
+  });
+
+  // The artifact and the notes print `section.key`, so the box accepts that form.
+  it.each<[string, string, string]>([
+    ['stratum_v1', 'stratum_v1', 'bind'],
+    ['stratum_v1.payout_address', 'stratum_v1', 'payout_address'],
+    ['admin.bind', 'admin', 'bind'],
+    ['table.outs.buckets', 'table.outs', 'buckets'],
+  ])('finds %s by name', (search, section, key) => {
+    const { container } = render(<Harness initial={clone(defaults)} search={search} />);
+
+    expect(row(container, section, key)).not.toBeNull();
+  });
+
+  // A service card carries the on/off state; searching must not flatten it to a plain section.
+  it('keeps the service card while searching', () => {
+    const { container } = render(<Harness initial={clone(defaults)} view="all" search="stratum" />);
+
+    for (const section of ['stratum_v1', 'stratum_v2']) {
+      const block = container.querySelector(`[data-section="${section}"]`);
+      expect(block?.classList.contains('service-card'), section).toBe(true);
+      expect(block?.getAttribute('data-enabled'), section).toBe('false');
+      expect(within(block as HTMLElement).getByText('Off'), section).toBeInTheDocument();
+    }
+  });
+
   it('shows an empty state when nothing matches', () => {
     render(<Harness initial={clone(defaults)} search="zzzz-not-a-setting" />);
     expect(screen.getByText(/No settings match/)).toBeInTheDocument();

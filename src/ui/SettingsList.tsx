@@ -52,9 +52,27 @@ function isServiceOn (section: SectionDef, settings: Settings, defaults: Setting
   return !isEmptyValue(isEmptyValue(stored) ? defaults[section.key]?.[key] : stored);
 }
 
-function matchesQuery (setting: SettingDef, query: string): boolean {
-  if (query === '') return true;
+/** A title's words, so "strat" finds Stratum V1 and "tor" does not find Store Table. */
+function titleWords (section: SectionDef): string[] {
+  return section.title.toLowerCase().split(/[^a-z0-9]+/).filter((word) => word !== '');
+}
+
+/**
+ * A section's own name: its key as an identifier, or a word of its title by prefix.
+ * A query that names a section hits every row under it, because no setting carries
+ * the section's name. The summary is prose and stays out of the matcher.
+ */
+function matchesSection (section: SectionDef, query: string): boolean {
   return (
+    section.key.toLowerCase().includes(query) ||
+    titleWords(section).some((word) => word.startsWith(query))
+  );
+}
+
+/** A row's own text, including the `section.key` path the artifact and the notes print. */
+function matchesRow (section: SectionDef, setting: SettingDef, query: string): boolean {
+  return (
+    `${section.key}.${setting.key}`.toLowerCase().includes(query) ||
     setting.label.toLowerCase().includes(query) ||
     setting.key.toLowerCase().includes(query) ||
     setting.help.toLowerCase().includes(query)
@@ -115,6 +133,12 @@ export function SettingsList ({
   const ordered = orderSections(sectionList(catalog));
   const query = search.trim().toLowerCase();
   const searching = query !== '';
+  // A section's text is the same for every row, so match it once per section.
+  const sectionsHit = new Set(
+    searching
+      ? ordered.filter((section) => matchesSection(section, query)).map((section) => section.key)
+      : [],
+  );
 
   // Scroll the linked row into view when the artifact points at it. Keys cannot
   // contain dots, so the last dot separates section from key.
@@ -153,7 +177,9 @@ export function SettingsList ({
 
   function keep (model: RowModel): boolean {
     if (changedOnly && valuesEqual(model.value, model.defaultValue)) return false;
-    if (searching && !matchesQuery(model.setting, query)) return false;
+    if (searching && !sectionsHit.has(model.section.key) && !matchesRow(model.section, model.setting, query)) {
+      return false;
+    }
     return true;
   }
 
@@ -165,11 +191,19 @@ export function SettingsList ({
   let blueprint: BlueprintBlock | null = null;
 
   if (searching) {
-    // Search ignores tiering: a match is shown wherever it lives.
+    // Search ignores tiering: a match is shown wherever it lives, and a service
+    // keeps its card so its bind and its On/Off state stay readable.
     for (const section of ordered) {
       const rows = rowsOf(section);
       if (rows.length === 0) continue;
-      sectionBlocks.push({ section, rows, advanced: [], variant: 'section', enabled: false });
+      const service = section.service === true;
+      sectionBlocks.push({
+        section,
+        rows,
+        advanced: [],
+        variant: service ? 'service' : 'section',
+        enabled: service && isServiceOn(section, settings, defaults),
+      });
     }
   } else if (view === 'all') {
     for (const section of ordered) {

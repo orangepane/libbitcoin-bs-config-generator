@@ -5,6 +5,14 @@ tags. An entry is written at merge time from the ticked checklist, so it describ
 shipped. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Nothing is published to
 a registry, so the number exists for the deploy record and for references such as "as of v0.2.0".
 
+## Unreleased
+
+### Added
+
+- Search reads section names too, so `stratum_v1` lists every stratum v1 setting, `strat`
+  reaches both strata, and `stratum_v1.payout_address` finds that one row. A service card that
+  matches keeps its On/Off chip while the search is up.
+
 ## 0.3.0 - 2026-12-01
 
 ### Added
