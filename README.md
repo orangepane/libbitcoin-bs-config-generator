@@ -8,9 +8,9 @@ that explains itself line by line.
 
 Live at <https://orangepane.github.io/libbitcoin-bs-config-generator/>.
 
-The catalog follows a `bs` build: currently `libbitcoin-server` `d00f0da0`
-(`v4.0.3711`), linked in the footer. When `bs` ships a new setting, it shows up
-here.
+The catalog follows a `bs` build: currently `libbitcoin-server` `2eeaf6b6`
+(`v4.0.4132`), linked in the footer. When `bs` declares a new setting, it shows
+up here.
 
 `bs` is a Bitcoin full node and query server. How it works, what it costs to
 run, and what every setting means are documented at
@@ -23,7 +23,8 @@ surface and links back there for depth.
   under its `[section]` header and preceded by its catalog description as a comment.
 - Covers the bs v4 sections: folders, log, database, store tables, chain parameters,
   node, pool, P2P, outbound and inbound, manual peers, admin, native REST,
-  bitcoind JSON-RPC, REST and ZMQ, BTCD, Electrum, Sparrow and Esplora.
+  bitcoind JSON-RPC, REST and ZMQ, BTCD, Electrum, Sparrow, Esplora, and the
+  Stratum v1 and v2 mining servers.
 - Imports an existing `bs.cfg` and re-exports it, keeping keys the catalog does
   not know instead of dropping them.
 - Undoes the last preset, import or reset in one step.
