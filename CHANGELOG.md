@@ -5,7 +5,7 @@ tags. An entry is written at merge time from the ticked checklist, so it describ
 shipped. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Nothing is published to
 a registry, so the number exists for the deploy record and for references such as "as of v0.2.0".
 
-## Unreleased
+## 0.3.1 - 2026-12-02
 
 ### Added
 
