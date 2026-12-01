@@ -20,18 +20,18 @@ const fixture = fixtureJson as Record<string, Record<string, ConfigValue>>;
 // not a data refresh.
 const EXPECTED_TIER_COUNTS: Record<string, number> = {
   essential: 12,
-  service: 8,
+  service: 9,
   advanced: 1,
   table: 24,
 };
 
 const EXPECTED_KIND_COUNTS: Record<Kind, number> = {
-  boolean: 93,
-  integer: 262,
-  decimal: 7,
-  text: 35,
-  path: 32,
-  list: 62,
+  boolean: 96,
+  integer: 275,
+  decimal: 9,
+  text: 38,
+  path: 35,
+  list: 68,
   enum: 1,
 };
 
@@ -48,10 +48,10 @@ const EXPECTED_SECTION_ORDER = [
   'table.txs', 'table.wtxid',
   'bitcoin', 'forks', 'wallet', 'node', 'pool',
   'network', 'peer', 'outbound', 'inbound', 'manual',
-  'admin', 'native', 'bitcoind', 'zmq', 'btcd', 'electrum', 'sparrow', 'esplora',
+  'admin', 'native', 'bitcoind', 'zmq', 'btcd', 'electrum', 'sparrow', 'esplora', 'stratum_v1',
 ];
 
-const SERVICE_SECTIONS = 8;
+const SERVICE_SECTIONS = 9;
 const TABLE_SECTIONS = 24;
 
 // bs derives these bucket counts from each table's expected count and the
@@ -113,11 +113,11 @@ function countBy<T extends string> (values: T[]): Record<string, number> {
 }
 
 describe('catalog meta', () => {
-  it('declares the 45 sections and 492 settings it actually carries', () => {
-    expect(catalog.meta.sectionCount).toBe(45);
-    expect(catalog.meta.settingCount).toBe(492);
-    expect(sections).toHaveLength(45);
-    expect(settings).toHaveLength(492);
+  it('declares the 46 sections and 522 settings it actually carries', () => {
+    expect(catalog.meta.sectionCount).toBe(46);
+    expect(catalog.meta.settingCount).toBe(522);
+    expect(sections).toHaveLength(46);
+    expect(settings).toHaveLength(522);
   });
 
   it('prints sections in a deliberate order, [pool] after [node]', () => {
@@ -220,7 +220,7 @@ describe('settings', () => {
 
   it('gives every setting a default of its kind, with the expected kind counts', () => {
     const matching = settings.filter((setting) => defaultMatchesKind(setting.kind, setting.default));
-    expect(matching).toHaveLength(492);
+    expect(matching).toHaveLength(522);
     expect(countBy(settings.map((setting) => setting.kind))).toEqual(EXPECTED_KIND_COUNTS);
   });
 
