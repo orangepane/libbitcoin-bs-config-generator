@@ -156,6 +156,12 @@
       "default": true,
       "control": "flag"
     },
+    "thread_priority": {
+      "name": "Thread Priority",
+      "description": "Set the log thread to normal processing priority.",
+      "default": false,
+      "control": "flag"
+    },
     "verbose": {
       "name": "Verbose",
       "description": "Enable verbose logging.",
@@ -1388,6 +1394,12 @@
       "default": true,
       "control": "flag"
     },
+    "fee_filter_minutes": {
+      "name": "Fee Filter Minutes",
+      "description": "Minimum time between a peer's fee filter decreases, else the peer is dropped.",
+      "default": 60,
+      "control": "number"
+    },
     "limited_blocks": {
       "name": "Limited Blocks",
       "description": "Limit block service to recent blocks.",
@@ -1489,12 +1501,36 @@
       "control": "number",
       "min": 0
     },
+    "coinbase_sigops": {
+      "name": "Coinbase Sigops",
+      "description": "Declared sigops of the miner's coinbase transaction.",
+      "default": 400,
+      "control": "number"
+    },
     "coinbase_weight": {
       "name": "Coinbase Weight",
       "description": "Declared weight of the miner's coinbase transaction.",
       "default": 2000,
       "control": "number",
       "min": 0
+    },
+    "cutoff_rate": {
+      "name": "Cutoff Rate",
+      "description": "Fee rate on space when resolving template conflicts.",
+      "default": 0.0,
+      "control": "decimal"
+    },
+    "estimate_cache_seconds": {
+      "name": "Estimate Cache Seconds",
+      "description": "Seconds that fee estimates share a projection of the pool.",
+      "default": 7,
+      "control": "number"
+    },
+    "estimate_room": {
+      "name": "Estimate Room",
+      "description": "Virtual bytes of block room below a fee estimate's rate.",
+      "default": 1000,
+      "control": "number"
     },
     "maximum_chunk_depth": {
       "name": "Maximum Chunk Depth",
@@ -1516,6 +1552,24 @@
       "default": 1e-06,
       "control": "decimal",
       "min": 0
+    },
+    "template_fee_increase": {
+      "name": "Template Fee Increase",
+      "description": "Satoshis of fee increase a block template must exceed to be replaced.",
+      "default": 0,
+      "control": "number"
+    },
+    "template_interval_seconds": {
+      "name": "Template Interval Seconds",
+      "description": "Seconds between replacements of a demanded block template.",
+      "default": 30,
+      "control": "number"
+    },
+    "thread_priority": {
+      "name": "Thread Priority",
+      "description": "Set the transaction pool thread to high processing priority.",
+      "default": true,
+      "control": "flag"
     }
   },
   "network": {
@@ -1687,6 +1741,12 @@
       "control": "number",
       "min": 0
     },
+    "maximum_requests": {
+      "name": "Maximum Requests",
+      "description": "Maximum unanswered tx requests of a peer before it is dropped.",
+      "default": 500000,
+      "control": "number"
+    },
     "maximum_skew_minutes": {
       "name": "Maximum Skew Minutes",
       "description": "The maximum allowable channel clock skew.",
@@ -1707,6 +1767,12 @@
       "default": 31800,
       "control": "number",
       "min": 0
+    },
+    "request_timeout_seconds": {
+      "name": "Request Timeout Seconds",
+      "description": "Seconds a peer has to answer its oldest tx request.",
+      "default": 60,
+      "control": "number"
     },
     "user_agent": {
       "name": "User Agent",
@@ -1813,6 +1879,12 @@
       "default": 0,
       "control": "number",
       "min": 0
+    },
+    "relay_slots": {
+      "name": "Relay Slots",
+      "description": "The relay slots reserved for outbound peers.",
+      "default": 10,
+      "control": "number"
     },
     "seed": {
       "name": "Seed",
@@ -2025,6 +2097,18 @@
       "control": "number",
       "min": 0
     },
+    "relay_slots": {
+      "name": "Relay Slots",
+      "description": "The relay slots reserved for manual peers.",
+      "default": 0,
+      "control": "number"
+    },
+    "request_mempool": {
+      "name": "Request Mempool",
+      "description": "Request the memory pool of manual peers once relaying.",
+      "default": false,
+      "control": "flag"
+    },
     "socks": {
       "name": "SOCKS",
       "description": "The SOCKS5 proxy endpoint (port required).",
@@ -2042,6 +2126,12 @@
     "section": "Admin Console",
     "description": "The administrative web and websocket interface.",
     "advanced": false,
+    "advertise": {
+      "name": "Advertise",
+      "description": "The public [http|https://]host[:port] url, ws on its port, multiple allowed.",
+      "default": [],
+      "control": "list"
+    },
     "allow_opaque_origin": {
       "name": "Allow Opaque Origin",
       "description": "Allow requests from opaque origin (see CORS).",
@@ -2146,6 +2236,12 @@
       "control": "number",
       "min": 0
     },
+    "maximum_history": {
+      "name": "Maximum History",
+      "description": "The maximum number of address history entries.",
+      "default": 1000000,
+      "control": "number"
+    },
     "maximum_request": {
       "name": "Maximum Request",
       "description": "The maximum allowed request size.",
@@ -2190,6 +2286,12 @@
     "section": "Native REST",
     "description": "The native libbitcoin REST and websocket interface, and its web pages.",
     "advanced": false,
+    "advertise": {
+      "name": "Advertise",
+      "description": "The public [http|https://]host[:port] url, ws on its port, multiple allowed.",
+      "default": [],
+      "control": "list"
+    },
     "allow_opaque_origin": {
       "name": "Allow Opaque Origin",
       "description": "Allow requests from opaque origin (see CORS).",
@@ -2292,6 +2394,12 @@
       "control": "number",
       "min": 0
     },
+    "maximum_history": {
+      "name": "Maximum History",
+      "description": "The maximum number of address history entries.",
+      "default": 1000000,
+      "control": "number"
+    },
     "maximum_request": {
       "name": "Maximum Request",
       "description": "The maximum allowed request size.",
@@ -2342,6 +2450,12 @@
     "section": "Bitcoind JSON-RPC / REST",
     "description": "The bitcoind JSON-RPC and REST interface.",
     "advanced": false,
+    "advertise": {
+      "name": "Advertise",
+      "description": "The public [http|https://]host[:port] url, ws on its port, multiple allowed.",
+      "default": [],
+      "control": "list"
+    },
     "allow_opaque_origin": {
       "name": "Allow Opaque Origin",
       "description": "Allow requests from opaque origin (see CORS).",
@@ -2392,6 +2506,12 @@
       "default": [],
       "control": "list"
     },
+    "enable_utxo": {
+      "name": "Enable UTXO",
+      "description": "Enable utxo set queries, disabling connection timeouts.",
+      "default": false,
+      "control": "flag"
+    },
     "expiration_minutes": {
       "name": "Expiration Minutes",
       "description": "The maximum connection duration.",
@@ -2437,6 +2557,12 @@
       "default": 65536,
       "control": "number",
       "min": 0
+    },
+    "maximum_history": {
+      "name": "Maximum History",
+      "description": "The maximum number of address history entries.",
+      "default": 1000000,
+      "control": "number"
     },
     "maximum_request": {
       "name": "Maximum Request",
@@ -2490,6 +2616,12 @@
       "description": "The server name (HTTP header).",
       "default": "libbitcoin/4",
       "control": "text"
+    },
+    "trust_blocks": {
+      "name": "Trust Blocks",
+      "description": "Organize submitted blocks as a milestone, without validation.",
+      "default": false,
+      "control": "flag"
     }
   },
   "zmq": {
@@ -2574,6 +2706,12 @@
     "section": "BTCD",
     "description": "The btcd JSON-RPC and websocket interface.",
     "advanced": false,
+    "advertise": {
+      "name": "Advertise",
+      "description": "The public [http|https://]host[:port] url, ws on its port, multiple allowed.",
+      "default": [],
+      "control": "list"
+    },
     "allow_opaque_origin": {
       "name": "Allow Opaque Origin",
       "description": "Allow requests from opaque origin (see CORS).",
@@ -2623,6 +2761,12 @@
       "description": "The 'username:password[:method,...]' authorization (not secure).",
       "default": [],
       "control": "list"
+    },
+    "enable_utxo": {
+      "name": "Enable UTXO",
+      "description": "Enable utxo set queries, disabling connection timeouts.",
+      "default": false,
+      "control": "flag"
     },
     "expiration_minutes": {
       "name": "Expiration Minutes",
@@ -2722,12 +2866,30 @@
       "description": "The server name (HTTP header).",
       "default": "libbitcoin/4",
       "control": "text"
+    },
+    "trust_blocks": {
+      "name": "Trust Blocks",
+      "description": "Organize submitted blocks as a milestone, without validation.",
+      "default": false,
+      "control": "flag"
     }
   },
   "electrum": {
     "section": "Electrum",
     "description": "The Electrum protocol server.",
     "advanced": false,
+    "advertise": {
+      "name": "Advertise",
+      "description": "The public [http|https://]host[:port] url, ws on its port, multiple allowed.",
+      "default": [],
+      "control": "list"
+    },
+    "allow_opaque_origin": {
+      "name": "Allow Opaque Origin",
+      "description": "Allow requests from opaque origin (see CORS).",
+      "default": false,
+      "control": "flag"
+    },
     "banner_message": {
       "name": "Banner Message",
       "description": "String returned by server.banner.",
@@ -2790,6 +2952,12 @@
       "default": 60,
       "control": "number",
       "min": 0
+    },
+    "host": {
+      "name": "Host",
+      "description": "The host name (http verification), multiple allowed.",
+      "default": [],
+      "control": "list"
     },
     "inactivity_minutes": {
       "name": "Inactivity Minutes",
@@ -2868,6 +3036,12 @@
     "more_safe": {
       "name": "Additional Secure Bind",
       "description": "Advertised secure host:port at which another server can be reached.",
+      "default": [],
+      "control": "list"
+    },
+    "origin": {
+      "name": "Origin",
+      "description": "The allowed origin (see CORS), multiple allowed.",
       "default": [],
       "control": "list"
     },
@@ -2935,6 +3109,18 @@
     "section": "Sparrow",
     "description": "The Electrum protocol server with silent payment extensions, for Sparrow.",
     "advanced": false,
+    "advertise": {
+      "name": "Advertise",
+      "description": "The public [http|https://]host[:port] url, ws on its port, multiple allowed.",
+      "default": [],
+      "control": "list"
+    },
+    "allow_opaque_origin": {
+      "name": "Allow Opaque Origin",
+      "description": "Allow requests from opaque origin (see CORS).",
+      "default": false,
+      "control": "flag"
+    },
     "banner_message": {
       "name": "Banner Message",
       "description": "String returned by server.banner.",
@@ -2997,6 +3183,12 @@
       "default": 60,
       "control": "number",
       "min": 0
+    },
+    "host": {
+      "name": "Host",
+      "description": "The host name (http verification), multiple allowed.",
+      "default": [],
+      "control": "list"
     },
     "inactivity_minutes": {
       "name": "Inactivity Minutes",
@@ -3078,6 +3270,12 @@
       "default": [],
       "control": "list"
     },
+    "origin": {
+      "name": "Origin",
+      "description": "The allowed origin (see CORS), multiple allowed.",
+      "default": [],
+      "control": "list"
+    },
     "ping_interval_seconds": {
       "name": "Ping Interval Seconds",
       "description": "The seconds between unrequested pings (0 disables).",
@@ -3142,6 +3340,12 @@
     "section": "Esplora",
     "description": "The Esplora interface.",
     "advanced": false,
+    "advertise": {
+      "name": "Advertise",
+      "description": "The public [http|https://]host[:port] url, ws on its port, multiple allowed.",
+      "default": [],
+      "control": "list"
+    },
     "allow_opaque_origin": {
       "name": "Allow Opaque Origin",
       "description": "Allow requests from opaque origin (see CORS).",

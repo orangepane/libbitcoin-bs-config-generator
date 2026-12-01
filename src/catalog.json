@@ -10,9 +10,9 @@
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "cd35831751aa796c0dc1b0e93b572ab254e1144f9a774fc7a2716b492006fd8f",
+    "seedSha256": "e4d20e6380451649b688c370bfb75791518645a7478682c49688f00e9af1b14e",
     "sectionCount": 45,
-    "settingCount": 458
+    "settingCount": 492
   },
   "sections": {
     "folders": {
@@ -208,6 +208,15 @@
           "tier": "advanced",
           "kind": "boolean",
           "default": true,
+          "emit": "whenChanged"
+        },
+        "thread_priority": {
+          "key": "thread_priority",
+          "label": "Thread Priority",
+          "help": "Set the log thread to normal processing priority.",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": false,
           "emit": "whenChanged"
         },
         "verbose": {
@@ -2128,6 +2137,16 @@
           "default": true,
           "emit": "whenChanged"
         },
+        "fee_filter_minutes": {
+          "key": "fee_filter_minutes",
+          "label": "Fee Filter Minutes",
+          "help": "Minimum time between a peer's fee filter decreases, else the peer is dropped.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 60,
+          "emit": "whenChanged",
+          "unit": "minutes"
+        },
         "limited_blocks": {
           "key": "limited_blocks",
           "label": "Limited Blocks",
@@ -2281,6 +2300,15 @@
           "emit": "whenChanged",
           "min": 0
         },
+        "coinbase_sigops": {
+          "key": "coinbase_sigops",
+          "label": "Coinbase Sigops",
+          "help": "Declared sigops of the miner's coinbase transaction.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 400,
+          "emit": "whenChanged"
+        },
         "coinbase_weight": {
           "key": "coinbase_weight",
           "label": "Coinbase Weight",
@@ -2290,6 +2318,34 @@
           "default": 2000,
           "emit": "whenChanged",
           "min": 0
+        },
+        "cutoff_rate": {
+          "key": "cutoff_rate",
+          "label": "Cutoff Rate",
+          "help": "Fee rate on space when resolving template conflicts.",
+          "tier": "advanced",
+          "kind": "decimal",
+          "default": 0,
+          "emit": "whenChanged"
+        },
+        "estimate_cache_seconds": {
+          "key": "estimate_cache_seconds",
+          "label": "Estimate Cache Seconds",
+          "help": "Seconds that fee estimates share a projection of the pool.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 7,
+          "emit": "whenChanged",
+          "unit": "seconds"
+        },
+        "estimate_room": {
+          "key": "estimate_room",
+          "label": "Estimate Room",
+          "help": "Virtual bytes of block room below a fee estimate's rate.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 1000,
+          "emit": "whenChanged"
         },
         "maximum_chunk_depth": {
           "key": "maximum_chunk_depth",
@@ -2320,6 +2376,34 @@
           "default": 0.000001,
           "emit": "whenChanged",
           "min": 0
+        },
+        "template_fee_increase": {
+          "key": "template_fee_increase",
+          "label": "Template Fee Increase",
+          "help": "Satoshis of fee increase a block template must exceed to be replaced.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 0,
+          "emit": "whenChanged"
+        },
+        "template_interval_seconds": {
+          "key": "template_interval_seconds",
+          "label": "Template Interval Seconds",
+          "help": "Seconds between replacements of a demanded block template.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 30,
+          "emit": "whenChanged",
+          "unit": "seconds"
+        },
+        "thread_priority": {
+          "key": "thread_priority",
+          "label": "Thread Priority",
+          "help": "Set the transaction pool thread to high processing priority.",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": true,
+          "emit": "whenChanged"
         }
       }
     },
@@ -2576,6 +2660,15 @@
           "emit": "whenChanged",
           "min": 0
         },
+        "maximum_requests": {
+          "key": "maximum_requests",
+          "label": "Maximum Requests",
+          "help": "Maximum unanswered tx requests of a peer before it is dropped.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 500000,
+          "emit": "whenChanged"
+        },
         "maximum_skew_minutes": {
           "key": "maximum_skew_minutes",
           "label": "Maximum Skew Minutes",
@@ -2606,6 +2699,16 @@
           "default": 31800,
           "emit": "whenChanged",
           "min": 0
+        },
+        "request_timeout_seconds": {
+          "key": "request_timeout_seconds",
+          "label": "Request Timeout Seconds",
+          "help": "Seconds a peer has to answer its oldest tx request.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 60,
+          "emit": "whenChanged",
+          "unit": "seconds"
         },
         "user_agent": {
           "key": "user_agent",
@@ -2764,6 +2867,15 @@
           "default": 0,
           "emit": "whenChanged",
           "min": 0
+        },
+        "relay_slots": {
+          "key": "relay_slots",
+          "label": "Relay Slots",
+          "help": "The relay slots reserved for outbound peers.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 10,
+          "emit": "whenChanged"
         },
         "seed": {
           "key": "seed",
@@ -3078,6 +3190,24 @@
           "emit": "whenChanged",
           "min": 0
         },
+        "relay_slots": {
+          "key": "relay_slots",
+          "label": "Relay Slots",
+          "help": "The relay slots reserved for manual peers.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 0,
+          "emit": "whenChanged"
+        },
+        "request_mempool": {
+          "key": "request_mempool",
+          "label": "Request Mempool",
+          "help": "Request the memory pool of manual peers once relaying.",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": false,
+          "emit": "whenChanged"
+        },
         "socks": {
           "key": "socks",
           "label": "SOCKS",
@@ -3104,6 +3234,15 @@
       "summary": "The administrative web and websocket interface.",
       "tier": "service",
       "settings": {
+        "advertise": {
+          "key": "advertise",
+          "label": "Advertise",
+          "help": "The public [http|https://]host[:port] url, ws on its port, multiple allowed.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged"
+        },
         "allow_opaque_origin": {
           "key": "allow_opaque_origin",
           "label": "Allow Opaque Origin",
@@ -3261,6 +3400,15 @@
           "emit": "whenChanged",
           "min": 0
         },
+        "maximum_history": {
+          "key": "maximum_history",
+          "label": "Maximum History",
+          "help": "The maximum number of address history entries.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 1000000,
+          "emit": "whenChanged"
+        },
         "maximum_request": {
           "key": "maximum_request",
           "label": "Maximum Request",
@@ -3328,6 +3476,15 @@
       "summary": "The native libbitcoin REST and websocket interface, and its web pages.",
       "tier": "service",
       "settings": {
+        "advertise": {
+          "key": "advertise",
+          "label": "Advertise",
+          "help": "The public [http|https://]host[:port] url, ws on its port, multiple allowed.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged"
+        },
         "allow_opaque_origin": {
           "key": "allow_opaque_origin",
           "label": "Allow Opaque Origin",
@@ -3483,6 +3640,15 @@
           "emit": "whenChanged",
           "min": 0
         },
+        "maximum_history": {
+          "key": "maximum_history",
+          "label": "Maximum History",
+          "help": "The maximum number of address history entries.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 1000000,
+          "emit": "whenChanged"
+        },
         "maximum_request": {
           "key": "maximum_request",
           "label": "Maximum Request",
@@ -3559,6 +3725,15 @@
       "summary": "The bitcoind JSON-RPC and REST interface.",
       "tier": "service",
       "settings": {
+        "advertise": {
+          "key": "advertise",
+          "label": "Advertise",
+          "help": "The public [http|https://]host[:port] url, ws on its port, multiple allowed.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged"
+        },
         "allow_opaque_origin": {
           "key": "allow_opaque_origin",
           "label": "Allow Opaque Origin",
@@ -3635,6 +3810,15 @@
           "emit": "whenChanged",
           "secret": true
         },
+        "enable_utxo": {
+          "key": "enable_utxo",
+          "label": "Enable UTXO",
+          "help": "Enable utxo set queries, disabling connection timeouts.",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": false,
+          "emit": "whenChanged"
+        },
         "expiration_minutes": {
           "key": "expiration_minutes",
           "label": "Expiration Minutes",
@@ -3704,6 +3888,15 @@
           "default": 65536,
           "emit": "whenChanged",
           "min": 0
+        },
+        "maximum_history": {
+          "key": "maximum_history",
+          "label": "Maximum History",
+          "help": "The maximum number of address history entries.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 1000000,
+          "emit": "whenChanged"
         },
         "maximum_request": {
           "key": "maximum_request",
@@ -3780,6 +3973,15 @@
           "tier": "advanced",
           "kind": "text",
           "default": "libbitcoin/4",
+          "emit": "whenChanged"
+        },
+        "trust_blocks": {
+          "key": "trust_blocks",
+          "label": "Trust Blocks",
+          "help": "Organize submitted blocks as a milestone, without validation.",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": false,
           "emit": "whenChanged"
         }
       },
@@ -3910,6 +4112,15 @@
       "summary": "The btcd JSON-RPC and websocket interface.",
       "tier": "service",
       "settings": {
+        "advertise": {
+          "key": "advertise",
+          "label": "Advertise",
+          "help": "The public [http|https://]host[:port] url, ws on its port, multiple allowed.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged"
+        },
         "allow_opaque_origin": {
           "key": "allow_opaque_origin",
           "label": "Allow Opaque Origin",
@@ -3985,6 +4196,15 @@
           "default": [],
           "emit": "whenChanged",
           "secret": true
+        },
+        "enable_utxo": {
+          "key": "enable_utxo",
+          "label": "Enable UTXO",
+          "help": "Enable utxo set queries, disabling connection timeouts.",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": false,
+          "emit": "whenChanged"
         },
         "expiration_minutes": {
           "key": "expiration_minutes",
@@ -4132,6 +4352,15 @@
           "kind": "text",
           "default": "libbitcoin/4",
           "emit": "whenChanged"
+        },
+        "trust_blocks": {
+          "key": "trust_blocks",
+          "label": "Trust Blocks",
+          "help": "Organize submitted blocks as a milestone, without validation.",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": false,
+          "emit": "whenChanged"
         }
       },
       "service": true,
@@ -4143,6 +4372,24 @@
       "summary": "The Electrum protocol server.",
       "tier": "service",
       "settings": {
+        "advertise": {
+          "key": "advertise",
+          "label": "Advertise",
+          "help": "The public [http|https://]host[:port] url, ws on its port, multiple allowed.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged"
+        },
+        "allow_opaque_origin": {
+          "key": "allow_opaque_origin",
+          "label": "Allow Opaque Origin",
+          "help": "Allow requests from opaque origin (see CORS).",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": false,
+          "emit": "whenChanged"
+        },
         "banner_message": {
           "key": "banner_message",
           "label": "Banner Message",
@@ -4238,6 +4485,15 @@
           "emit": "whenChanged",
           "min": 0,
           "unit": "minutes"
+        },
+        "host": {
+          "key": "host",
+          "label": "Host",
+          "help": "The host name (http verification), multiple allowed.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged"
         },
         "inactivity_minutes": {
           "key": "inactivity_minutes",
@@ -4352,6 +4608,15 @@
           "key": "more_safe",
           "label": "Additional Secure Bind",
           "help": "Advertised secure host:port at which another server can be reached.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged"
+        },
+        "origin": {
+          "key": "origin",
+          "label": "Origin",
+          "help": "The allowed origin (see CORS), multiple allowed.",
           "tier": "advanced",
           "kind": "list",
           "default": [],
@@ -4454,6 +4719,24 @@
       "summary": "The Electrum protocol server with silent payment extensions, for Sparrow.",
       "tier": "service",
       "settings": {
+        "advertise": {
+          "key": "advertise",
+          "label": "Advertise",
+          "help": "The public [http|https://]host[:port] url, ws on its port, multiple allowed.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged"
+        },
+        "allow_opaque_origin": {
+          "key": "allow_opaque_origin",
+          "label": "Allow Opaque Origin",
+          "help": "Allow requests from opaque origin (see CORS).",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": false,
+          "emit": "whenChanged"
+        },
         "banner_message": {
           "key": "banner_message",
           "label": "Banner Message",
@@ -4549,6 +4832,15 @@
           "emit": "whenChanged",
           "min": 0,
           "unit": "minutes"
+        },
+        "host": {
+          "key": "host",
+          "label": "Host",
+          "help": "The host name (http verification), multiple allowed.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged"
         },
         "inactivity_minutes": {
           "key": "inactivity_minutes",
@@ -4668,6 +4960,15 @@
           "default": [],
           "emit": "whenChanged"
         },
+        "origin": {
+          "key": "origin",
+          "label": "Origin",
+          "help": "The allowed origin (see CORS), multiple allowed.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged"
+        },
         "ping_interval_seconds": {
           "key": "ping_interval_seconds",
           "label": "Ping Interval Seconds",
@@ -4765,6 +5066,15 @@
       "summary": "The Esplora interface.",
       "tier": "service",
       "settings": {
+        "advertise": {
+          "key": "advertise",
+          "label": "Advertise",
+          "help": "The public [http|https://]host[:port] url, ws on its port, multiple allowed.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged"
+        },
         "allow_opaque_origin": {
           "key": "allow_opaque_origin",
           "label": "Allow Opaque Origin",

@@ -22,6 +22,7 @@
     "quitting": false,
     "remote": true,
     "session": true,
+    "thread_priority": false,
     "verbose": false
   },
   "database": {
@@ -252,6 +253,7 @@
     "compact_timeout_seconds": 10,
     "currency_window_minutes": 1440,
     "delay_inbound": true,
+    "fee_filter_minutes": 60,
     "limited_blocks": false,
     "maximum_concurrency": 50000,
     "maximum_height": 0,
@@ -269,10 +271,17 @@
   },
   "pool": {
     "bytes_per_sigop": 20,
+    "coinbase_sigops": 400,
     "coinbase_weight": 2000,
+    "cutoff_rate": 0.0,
+    "estimate_cache_seconds": 7,
+    "estimate_room": 1000,
     "maximum_chunk_depth": 25,
     "maximum_outcomes": 1024,
-    "minimum_fee_rate": 1e-06
+    "minimum_fee_rate": 1e-06,
+    "template_fee_increase": 0,
+    "template_interval_seconds": 30,
+    "thread_priority": true
   },
   "network": {
     "blacklist": [],
@@ -302,9 +311,11 @@
     "handshake_timeout_seconds": 15,
     "identifier": 3652501241,
     "invalid_services": 268435632,
+    "maximum_requests": 500000,
     "maximum_skew_minutes": 120,
     "protocol_maximum": 70016,
     "protocol_minimum": 31800,
+    "request_timeout_seconds": 60,
     "user_agent": "/libbitcoin:4.0.10255/",
     "validate_checksum": false
   },
@@ -322,6 +333,7 @@
     "minimum_buffer": 4096,
     "password": "",
     "rate_limit": 0,
+    "relay_slots": 10,
     "seed": [
       "seed.bitcoin.sipa.be:8333",
       "dnsseed.bluematt.me:8333",
@@ -366,10 +378,13 @@
     "password": "",
     "peer": [],
     "rate_limit": 0,
+    "relay_slots": 0,
+    "request_mempool": false,
     "socks": "localhost",
     "username": ""
   },
   "admin": {
+    "advertise": [],
     "allow_opaque_origin": false,
     "bind": [
       "127.0.0.1:8080"
@@ -388,6 +403,7 @@
     "key_path": "",
     "maximum_backlog": 10485760,
     "maximum_buffer": 65536,
+    "maximum_history": 1000000,
     "maximum_request": 4000000,
     "minimum_buffer": 4096,
     "origin": [],
@@ -396,6 +412,7 @@
     "server": "libbitcoin/4"
   },
   "native": {
+    "advertise": [],
     "allow_opaque_origin": false,
     "bind": [],
     "cert_auth": "",
@@ -412,6 +429,7 @@
     "key_path": "",
     "maximum_backlog": 1048576,
     "maximum_buffer": 65536,
+    "maximum_history": 1000000,
     "maximum_request": 4000000,
     "minimum_buffer": 4096,
     "origin": [],
@@ -421,6 +439,7 @@
     "websocket": true
   },
   "bitcoind": {
+    "advertise": [],
     "allow_opaque_origin": false,
     "bind": [],
     "cert_auth": "",
@@ -429,6 +448,7 @@
     "connect_timeout_seconds": 0,
     "connections": 0,
     "credential": [],
+    "enable_utxo": false,
     "expiration_minutes": 60,
     "host": [],
     "inactivity_minutes": 10,
@@ -436,6 +456,7 @@
     "key_path": "",
     "maximum_backlog": 1048576,
     "maximum_buffer": 65536,
+    "maximum_history": 1000000,
     "maximum_request": 8004096,
     "minimum_buffer": 4096,
     "origin": [],
@@ -443,7 +464,8 @@
     "protocol_minimum": 300000,
     "rate_limit": 0,
     "safe": [],
-    "server": "libbitcoin/4"
+    "server": "libbitcoin/4",
+    "trust_blocks": false
   },
   "zmq": {
     "bind": [],
@@ -459,6 +481,7 @@
     "safe": []
   },
   "btcd": {
+    "advertise": [],
     "allow_opaque_origin": false,
     "bind": [],
     "cert_auth": "",
@@ -467,6 +490,7 @@
     "connect_timeout_seconds": 0,
     "connections": 0,
     "credential": [],
+    "enable_utxo": false,
     "expiration_minutes": 60,
     "host": [],
     "inactivity_minutes": 10,
@@ -481,9 +505,12 @@
     "origin": [],
     "rate_limit": 0,
     "safe": [],
-    "server": "libbitcoin/4"
+    "server": "libbitcoin/4",
+    "trust_blocks": false
   },
   "electrum": {
+    "advertise": [],
+    "allow_opaque_origin": false,
     "banner_message": "",
     "bind": [],
     "cert_auth": "",
@@ -494,6 +521,7 @@
     "credential": [],
     "donation_address": "",
     "expiration_minutes": 60,
+    "host": [],
     "inactivity_minutes": 10,
     "key_pass": "",
     "key_path": "",
@@ -506,6 +534,7 @@
     "minimum_buffer": 4096,
     "more_bind": [],
     "more_safe": [],
+    "origin": [],
     "ping_interval_seconds": 0,
     "ping_size": 0,
     "protocol_maximum": 1.7,
@@ -517,6 +546,8 @@
     "server_name": "/libbitcoin:4.0.10255/"
   },
   "sparrow": {
+    "advertise": [],
+    "allow_opaque_origin": false,
     "banner_message": "",
     "bind": [],
     "cert_auth": "",
@@ -527,6 +558,7 @@
     "credential": [],
     "donation_address": "",
     "expiration_minutes": 60,
+    "host": [],
     "inactivity_minutes": 10,
     "key_pass": "",
     "key_path": "",
@@ -539,6 +571,7 @@
     "minimum_buffer": 4096,
     "more_bind": [],
     "more_safe": [],
+    "origin": [],
     "ping_interval_seconds": 0,
     "ping_size": 0,
     "protocol_maximum": 1.7,
@@ -550,6 +583,7 @@
     "server_name": "/libbitcoin:4.0.10255/"
   },
   "esplora": {
+    "advertise": [],
     "allow_opaque_origin": false,
     "bind": [],
     "cert_auth": "",
