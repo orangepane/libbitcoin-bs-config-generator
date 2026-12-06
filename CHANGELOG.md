@@ -21,6 +21,8 @@ a registry, so the number exists for the deploy record and for references such a
 - `[stratum_sl]`, the Stratum local mining server: 32 settings, modelled as a service so the
   exposure warning covers it. `graffiti_budget` and `miner_outputs` let the miner extend the
   coinbase it is given.
+- A warning when a mining server is on, `[forks] signet` is set and `[signet] key` is empty: bs
+  will not start unless the signet challenge is satisfied by an empty solution.
 
 ### Changed
 

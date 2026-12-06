@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import catalogJson from '../../src/catalog.json';
 import { validateCatalog } from '../../src/catalog.schema';
 import { getDefaults, mixDefaults } from '../../src/config/defaults';
+import { defaultsFor } from '../../src/config/networks';
 import { applyPreset, presetById } from '../../src/config/presets';
 import { alerts, evaluateWarnings } from '../../src/config/warnings';
 import type { Catalog } from '../../src/catalog.schema';
@@ -26,6 +27,7 @@ const KNOWN_IDS = [
   'filters-without-buckets',
   'address-index-disabled',
   'stratum-without-payout',
+  'signet-mining-without-key',
   'fixed-at-creation',
   'unknown-key-rejected',
   'unknown-section-rejected',
@@ -382,6 +384,47 @@ describe('stratum-without-payout', () => {
     });
 
     expect(ids(evaluateWarnings(settings, defaults, catalog))).not.toContain('stratum-without-payout');
+  });
+});
+
+describe('signet-mining-without-key', () => {
+  const signet = defaultsFor(catalog, 'signet');
+
+  it('warns when a mining server is bound on a signet with no key', () => {
+    const settings = mixDefaults(signet, { stratum_v1: { bind: ['127.0.0.1'] } });
+    const warning = only(evaluateWarnings(settings, signet, catalog), 'signet-mining-without-key');
+
+    expect(warning.severity).toBe('danger');
+    expect(warning.message).toContain('empty solution');
+  });
+
+  it('fires on the mining preset applied to signet', () => {
+    const preset = presetById('mining-server');
+    expect(preset).toBeDefined();
+    if (preset === undefined) return;
+
+    const settings = applyPreset(signet, preset);
+
+    expect(ids(evaluateWarnings(settings, signet, catalog))).toContain('signet-mining-without-key');
+  });
+
+  it('stays quiet once a key of the challenge is set', () => {
+    const settings = mixDefaults(signet, {
+      stratum_v1: { bind: ['127.0.0.1'], payout_address: 'tb1qexample' },
+      signet: { key: ['L1example'] },
+    });
+
+    expect(ids(evaluateWarnings(settings, signet, catalog))).not.toContain('signet-mining-without-key');
+  });
+
+  it('stays quiet when no mining server is bound', () => {
+    expect(ids(evaluateWarnings(signet, signet, catalog))).not.toContain('signet-mining-without-key');
+  });
+
+  it('stays quiet on a network that is not a signet', () => {
+    const settings = withChanges({ stratum_v1: { bind: ['127.0.0.1'] } });
+
+    expect(ids(evaluateWarnings(settings, defaults, catalog))).not.toContain('signet-mining-without-key');
   });
 });
 

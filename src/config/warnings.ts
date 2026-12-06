@@ -83,6 +83,18 @@ function serviceBinds (settings: Settings, section: SectionDef): string[] {
   return bindList(valueAt(settings, section.key, enableKey));
 }
 
+/** The named sections whose service is on. */
+function enabledSections (
+  settings: Settings,
+  catalog: Catalog,
+  keys: readonly string[],
+): string[] {
+  return keys.filter((key) => {
+    const section = catalog.sections[key];
+    return section !== undefined && serviceBinds(settings, section).length > 0;
+  });
+}
+
 function settingsNamed (section: SectionDef, keys: readonly string[]): SettingDef[] {
   return Object.values(section.settings).filter((setting) => keys.includes(setting.key));
 }
@@ -202,10 +214,7 @@ function filtersWithoutBuckets (settings: Settings): Warning[] {
 function addressIndexDisabled (settings: Settings, catalog: Catalog): Warning[] {
   if (!isNumber(valueAt(settings, 'table.outs', 'buckets'), 0)) return [];
 
-  const enabled = WALLET_SERVICES.filter((key) => {
-    const section = catalog.sections[key];
-    return section !== undefined && serviceBinds(settings, section).length > 0;
-  });
+  const enabled = enabledSections(settings, catalog, WALLET_SERVICES);
   if (enabled.length === 0) return [];
 
   const binds = enabled.map((key) => `${key}.bind`);
@@ -254,6 +263,30 @@ function stratumWithoutPayout (settings: Settings, catalog: Catalog): Warning[] 
   }
 
   return warnings;
+}
+
+/**
+ * A mining service on a signet that needs a solution: without a key of the
+ * challenge, bs cannot sign the blocks it submits and refuses the file. The
+ * challenge script is not evaluated here, so the message names the condition.
+ */
+function signetMiningWithoutKey (settings: Settings, catalog: Catalog): Warning[] {
+  if (valueAt(settings, 'forks', 'signet') !== true) return [];
+  if (!isUnset(valueAt(settings, 'signet', 'key'))) return [];
+
+  const miners = enabledSections(settings, catalog, STRATUM_SECTIONS);
+  if (miners.length === 0) return [];
+
+  return [{
+    id: 'signet-mining-without-key',
+    severity: 'danger',
+    section: 'signet',
+    key: 'key',
+    message:
+      `${quantify(miners, 'is', 'are')} bound on a signet, and signet.key is empty, ` +
+      'so bs will not start unless the signet challenge is satisfied by an empty solution. ' +
+      `Add a private key of the challenge, or turn ${miners.length === 1 ? 'the server' : 'them'} off.`,
+  }];
 }
 
 function fixedAtCreation (
@@ -424,6 +457,7 @@ export function evaluateWarnings (
     ...filtersWithoutBuckets(settings),
     ...addressIndexDisabled(settings, catalog),
     ...stratumWithoutPayout(settings, catalog),
+    ...signetMiningWithoutKey(settings, catalog),
     ...outOfRange(settings, catalog),
     ...fixedAtCreation(settings, defaults, catalog),
     ...unknownRejected(unknown, catalog),
