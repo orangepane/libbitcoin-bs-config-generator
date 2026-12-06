@@ -37,6 +37,17 @@ a registry, so the number exists for the deploy record and for references such a
 
 - `database.cold_reads`, which `bs` no longer declares.
 
+### Notes
+
+- Pinned to `libbitcoin-server` `9db78d4e` (`v4.0.4296`), the first release since
+  `v4.0.3627-preview`, published as the prerelease `v4.0.4296-preview`. Library tags are system
+  `v4.0.10694`, database `v4.0.5072`, network `v4.0.7673` and node `v4.0.4598`, read from the
+  release's own version output and matching the release body. Values came from the release's
+  signed `bs-macos-arm64` asset with `bs -n <net> -s` on all six networks.
+- 605 settings across 50 sections.
+- The `[zmq]` section name, adopted in 0.3.0 ahead of the release, is confirmed by `v4.0.4296`,
+  which prints `[zmq]`. No catalog change; the hold on `92b04f6` is spent.
+
 ## 0.3.1 - 2026-12-02
 
 ### Added

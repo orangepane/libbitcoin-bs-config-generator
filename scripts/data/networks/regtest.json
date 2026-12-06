@@ -1,7 +1,7 @@
 {
   "__meta": {
     "network": "regtest",
-    "source": "https://github.com/libbitcoin/libbitcoin.github.io/blob/3575750/configuration/md/regtest.md",
+    "source": "bs v4.0.4296 (9db78d4e), -n regtest -s",
     "note": "Settings in which this network differs from the mainnet defaults, as bs prints them."
   },
   "admin": {

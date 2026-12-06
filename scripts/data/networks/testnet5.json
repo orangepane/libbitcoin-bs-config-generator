@@ -1,7 +1,7 @@
 {
   "__meta": {
     "network": "testnet5",
-    "source": "bs v4.0.4132 (2eeaf6b6), -n testnet5 -s",
+    "source": "bs v4.0.4296 (9db78d4e), -n testnet5 -s",
     "note": "Settings in which this network differs from the mainnet defaults, as bs prints them."
   },
   "admin": {
