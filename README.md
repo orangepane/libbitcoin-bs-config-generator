@@ -23,8 +23,8 @@ surface and links back there for depth.
   under its `[section]` header and preceded by its catalog description as a comment.
 - Covers the bs v4 sections: folders, log, database, store tables, chain parameters,
   node, pool, node metrics, P2P, outbound and inbound, manual peers, admin, native REST,
-  bitcoind JSON-RPC, REST and ZMQ, BTCD, Electrum, Sparrow, Esplora, signet block
-  signing, and the Stratum v1, v2 and local mining servers.
+  bitcoind JSON-RPC, REST and ZMQ, BTCD, Electrum, Sparrow, Esplora, signet keys, and
+  the Stratum v1, v2 and local mining servers.
 - Imports an existing `bs.cfg` and re-exports it, keeping keys the catalog does
   not know instead of dropping them.
 - Undoes the last preset, import or reset in one step.

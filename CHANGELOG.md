@@ -30,7 +30,7 @@ a registry, so the number exists for the deploy record and for references such a
   `1.4`, so a client below Electrum protocol 1.4 is refused, and regtest runs with no currency
   window.
 - The no-payout note covers `stratum_sl`, and says it applies only while `miner_outputs` is 0:
-  with outputs allowed the miner allocates the reward and the note would be false.
+  with outputs allowed the miner allocates the reward instead.
 
 ### Removed
 
@@ -44,7 +44,7 @@ a registry, so the number exists for the deploy record and for references such a
   release's own version output and matching the release body. Values came from the release's
   signed `bs-macos-arm64` asset with `bs -n <net> -s` on all six networks.
 - 605 settings across 50 sections.
-- `[zmq]`, the section name 0.3.0 adopted ahead of the release, is the name `v4.0.4296` prints.
+- The `[zmq]` section name 0.3.0 chose is the one `v4.0.4296` prints.
 
 ## 0.3.1 - 2026-12-02
 

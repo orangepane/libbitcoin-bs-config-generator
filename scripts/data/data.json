@@ -4157,7 +4157,7 @@
       },
       "graffiti_budget": {
         "name": "Graffiti Budget",
-        "description": "The bytes of graffiti the miner may add to the coinbase (none by default).",
+        "description": "The bytes of graffiti the miner may add to the coinbase (0 adds none).",
         "default": 0,
         "control": "number",
         "min": 0
@@ -4206,7 +4206,7 @@
       },
       "miner_outputs": {
         "name": "Miner Outputs",
-        "description": "The outputs the miner may add to the coinbase, allocating the reward (0 is the server payout).",
+        "description": "The outputs the miner may add to the coinbase, allocating the reward (0 is the server's payout).",
         "default": 0,
         "control": "number",
         "min": 0

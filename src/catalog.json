@@ -10,7 +10,7 @@
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "9d809837e03ce34dc803717ecd6bcb78a4f2fd885836b3d3db67e7c76df83c1d",
+    "seedSha256": "8fd059987a957dc4e82856c2f618b4de0072cfdd230e81aa9b2a8d8822c34bcf",
     "sectionCount": 50,
     "settingCount": 605
   },
@@ -6338,7 +6338,7 @@
         "graffiti_budget": {
           "key": "graffiti_budget",
           "label": "Graffiti Budget",
-          "help": "The bytes of graffiti the miner may add to the coinbase (none by default).",
+          "help": "The bytes of graffiti the miner may add to the coinbase (0 adds none).",
           "tier": "advanced",
           "kind": "integer",
           "default": 0,
@@ -6413,7 +6413,7 @@
         "miner_outputs": {
           "key": "miner_outputs",
           "label": "Miner Outputs",
-          "help": "The outputs the miner may add to the coinbase, allocating the reward (0 is the server payout).",
+          "help": "The outputs the miner may add to the coinbase, allocating the reward (0 is the server's payout).",
           "tier": "advanced",
           "kind": "integer",
           "default": 0,
