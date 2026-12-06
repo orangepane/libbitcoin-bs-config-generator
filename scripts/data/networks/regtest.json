@@ -42,6 +42,9 @@
   "forks": {
     "retarget": false
   },
+  "node": {
+    "currency_window_minutes": 0
+  },
   "peer": {
     "identifier": 3669344250
   },

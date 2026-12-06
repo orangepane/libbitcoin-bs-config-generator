@@ -43,6 +43,11 @@ describe('network defaults', () => {
     expect(defaultsFor(catalog, 'testnet4').bitcoin.checkpoint).not.toEqual([]);
   });
 
+  it('gives regtest no currency window', () => {
+    expect(defaultsFor(catalog, 'regtest').node.currency_window_minutes).toBe(0);
+    expect(defaultsFor(catalog, 'mainnet').node.currency_window_minutes).toBe(1440);
+  });
+
   it('carries testnet5 the chain it names, and its own seeds', () => {
     const testnet5 = defaultsFor(catalog, 'testnet5');
 

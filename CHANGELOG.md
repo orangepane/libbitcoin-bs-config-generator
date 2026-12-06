@@ -26,6 +26,9 @@ a registry, so the number exists for the deploy record and for references such a
 
 ### Changed
 
+- Defaults follow `v4.0.4296`: `electrum.protocol_minimum` and `sparrow.protocol_minimum` are
+  `1.4`, so a client below Electrum protocol 1.4 is refused, and regtest runs with no currency
+  window.
 - The no-payout note covers `stratum_sl` and says the condition it depends on: with
   `miner_outputs` above 0 the miner allocates the reward, so the coinbase it is handed pays no
   address.

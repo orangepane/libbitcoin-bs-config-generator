@@ -10,7 +10,7 @@
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "11819652d688b7b9eb875983351349a845e6b284b51afe05d25be6e4f74096e9",
+    "seedSha256": "982246cbae4184187229d5587e85ab922dedd91ac0db2823bc094c7893464e7a",
     "sectionCount": 50,
     "settingCount": 605
   },
@@ -4839,7 +4839,7 @@
           "help": "Minimum protocol version.",
           "tier": "advanced",
           "kind": "decimal",
-          "default": 1,
+          "default": 1.4,
           "emit": "whenChanged",
           "min": 0
         },
@@ -5223,7 +5223,7 @@
           "help": "Minimum protocol version.",
           "tier": "advanced",
           "kind": "decimal",
-          "default": 1,
+          "default": 1.4,
           "emit": "whenChanged",
           "min": 0
         },

@@ -3180,7 +3180,7 @@
     "protocol_minimum": {
       "name": "Protocol Minimum",
       "description": "Minimum protocol version.",
-      "default": 1.0,
+      "default": 1.4,
       "control": "decimal",
       "min": 0
     },
@@ -3433,7 +3433,7 @@
     "protocol_minimum": {
       "name": "Protocol Minimum",
       "description": "Minimum protocol version.",
-      "default": 1.0,
+      "default": 1.4,
       "control": "decimal",
       "min": 0
     },
