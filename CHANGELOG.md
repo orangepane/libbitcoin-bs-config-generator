@@ -16,6 +16,8 @@ a registry, so the number exists for the deploy record and for references such a
   hold.
 - `[metrics]`: `enable`, `diagnostics_seconds` and `totals_seconds`, the counters admin serves at
   `/v1/metrics`.
+- `[signet] key`: the private keys of a signet challenge, signing the blocks the mining services
+  submit. A field only, marked secret; never generated.
 
 ### Removed
 

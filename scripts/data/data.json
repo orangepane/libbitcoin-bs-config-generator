@@ -1283,6 +1283,17 @@
       "control": "flag"
     }
   },
+  "signet": {
+    "section": "Signet",
+    "description": "The keys that sign the blocks the mining services submit on a signet.",
+    "advanced": false,
+    "key": {
+      "name": "Key",
+      "description": "A private key (WIF) of the signet challenge, signing stratum blocks, multiple allowed.",
+      "default": [],
+      "control": "list"
+    }
+  },
   "wallet": {
     "section": "Wallet",
     "description": "Address and key prefixes, used by the client interfaces for addresses, keys and descriptors. They do not affect the node or the store.",

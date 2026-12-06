@@ -235,6 +235,9 @@
     "signet": false,
     "time_warp_patch": false
   },
+  "signet": {
+    "key": []
+  },
   "wallet": {
     "hd_private_prefix": 76066276,
     "hd_public_prefix": 76067358,

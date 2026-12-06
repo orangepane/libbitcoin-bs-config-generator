@@ -10,9 +10,9 @@
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "6aed429fa60b63609c3bef53e57d0ceb045dbfc6f7b8ae7710169fd06b079fa0",
-    "sectionCount": 48,
-    "settingCount": 572
+    "seedSha256": "92390774c704c66ad2a48fcef0e4f1dd489247967f7621f4eeb02ff0a64b5713",
+    "sectionCount": 49,
+    "settingCount": 573
   },
   "sections": {
     "folders": {
@@ -1973,6 +1973,24 @@
         }
       },
       "fixedAtCreation": true
+    },
+    "signet": {
+      "key": "signet",
+      "title": "Signet",
+      "summary": "The keys that sign the blocks the mining services submit on a signet.",
+      "tier": "essential",
+      "settings": {
+        "key": {
+          "key": "key",
+          "label": "Key",
+          "help": "A private key (WIF) of the signet challenge, signing stratum blocks, multiple allowed.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged",
+          "secret": true
+        }
+      }
     },
     "wallet": {
       "key": "wallet",

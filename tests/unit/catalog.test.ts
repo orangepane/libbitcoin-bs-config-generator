@@ -19,7 +19,7 @@ const fixture = fixtureJson as Record<string, Record<string, ConfigValue>>;
 // The three views are built on this mix, so a change to it is a design change,
 // not a data refresh.
 const EXPECTED_TIER_COUNTS: Record<string, number> = {
-  essential: 13,
+  essential: 14,
   service: 10,
   advanced: 1,
   table: 24,
@@ -31,7 +31,7 @@ const EXPECTED_KIND_COUNTS: Record<Kind, number> = {
   decimal: 11,
   text: 45,
   path: 38,
-  list: 74,
+  list: 75,
   enum: 6,
 };
 
@@ -46,7 +46,7 @@ const EXPECTED_SECTION_ORDER = [
   'table.prevalid', 'table.prevout', 'table.scan', 'table.schnorr',
   'table.silent', 'table.spends', 'table.state', 'table.strong', 'table.tx',
   'table.txs', 'table.wtxid',
-  'bitcoin', 'forks', 'wallet', 'node', 'pool', 'metrics',
+  'bitcoin', 'forks', 'signet', 'wallet', 'node', 'pool', 'metrics',
   'network', 'peer', 'outbound', 'inbound', 'manual',
   'admin', 'native', 'bitcoind', 'zmq', 'btcd', 'electrum', 'sparrow', 'esplora', 'stratum_v1',
   'stratum_v2',
@@ -114,11 +114,11 @@ function countBy<T extends string> (values: T[]): Record<string, number> {
 }
 
 describe('catalog meta', () => {
-  it('declares the 48 sections and 572 settings it actually carries', () => {
-    expect(catalog.meta.sectionCount).toBe(48);
-    expect(catalog.meta.settingCount).toBe(572);
-    expect(sections).toHaveLength(48);
-    expect(settings).toHaveLength(572);
+  it('declares the 49 sections and 573 settings it actually carries', () => {
+    expect(catalog.meta.sectionCount).toBe(49);
+    expect(catalog.meta.settingCount).toBe(573);
+    expect(sections).toHaveLength(49);
+    expect(settings).toHaveLength(573);
   });
 
   it('prints sections in a deliberate order, [pool] after [node]', () => {
@@ -180,6 +180,7 @@ describe('sections', () => {
     expect(v2.noise_authority_key.secret).toBeUndefined();
     expect(v2.noise_certificate.secret).toBeUndefined();
     expect(v2.payout_address.secret).toBeUndefined();
+    expect(catalog.sections.signet.settings.key.secret).toBe(true);
   });
 
   it('marks every service section with service=true and enableKey bind', () => {
@@ -230,7 +231,7 @@ describe('settings', () => {
 
   it('gives every setting a default of its kind, with the expected kind counts', () => {
     const matching = settings.filter((setting) => defaultMatchesKind(setting.kind, setting.default));
-    expect(matching).toHaveLength(572);
+    expect(matching).toHaveLength(573);
     expect(countBy(settings.map((setting) => setting.kind))).toEqual(EXPECTED_KIND_COUNTS);
   });
 
