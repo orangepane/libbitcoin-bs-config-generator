@@ -79,13 +79,13 @@ describe('SettingsList', () => {
     expect(row(container, 'outbound', 'socks')).not.toBeNull();
   });
 
-  // "difficulty" and "coinbase" hit rows; "stratum" names the two sections.
+  // "difficulty" and "coinbase" hit rows; "stratum" names the three sections.
   it.each(['stratum', 'difficulty', 'coinbase'])(
-    'brings up both stratum headings for %s',
+    'brings up every stratum heading for %s',
     (search) => {
       const { container } = render(<Harness initial={clone(defaults)} search={search} />);
 
-      for (const section of ['stratum_v1', 'stratum_v2']) {
+      for (const section of ['stratum_v1', 'stratum_v2', 'stratum_sl']) {
         expect(container.querySelector(`[data-section="${section}"]`), section).not.toBeNull();
       }
     },
@@ -134,7 +134,7 @@ describe('SettingsList', () => {
   it('keeps the service card while searching', () => {
     const { container } = render(<Harness initial={clone(defaults)} view="all" search="stratum" />);
 
-    for (const section of ['stratum_v1', 'stratum_v2']) {
+    for (const section of ['stratum_v1', 'stratum_v2', 'stratum_sl']) {
       const block = container.querySelector(`[data-section="${section}"]`);
       expect(block?.classList.contains('service-card'), section).toBe(true);
       expect(block?.getAttribute('data-enabled'), section).toBe('false');

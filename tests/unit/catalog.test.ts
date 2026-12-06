@@ -20,18 +20,18 @@ const fixture = fixtureJson as Record<string, Record<string, ConfigValue>>;
 // not a data refresh.
 const EXPECTED_TIER_COUNTS: Record<string, number> = {
   essential: 14,
-  service: 10,
+  service: 11,
   advanced: 1,
   table: 24,
 };
 
 const EXPECTED_KIND_COUNTS: Record<Kind, number> = {
-  boolean: 105,
-  integer: 293,
-  decimal: 11,
-  text: 45,
-  path: 38,
-  list: 75,
+  boolean: 108,
+  integer: 308,
+  decimal: 13,
+  text: 48,
+  path: 41,
+  list: 81,
   enum: 6,
 };
 
@@ -48,11 +48,11 @@ const EXPECTED_SECTION_ORDER = [
   'table.txs', 'table.wtxid',
   'bitcoin', 'forks', 'signet', 'wallet', 'node', 'pool', 'metrics',
   'network', 'peer', 'outbound', 'inbound', 'manual',
-  'admin', 'native', 'bitcoind', 'zmq', 'btcd', 'electrum', 'sparrow', 'esplora', 'stratum_v1',
-  'stratum_v2',
+  'admin', 'native', 'bitcoind', 'zmq', 'btcd', 'electrum', 'sparrow', 'esplora',
+  'stratum_v1', 'stratum_v2', 'stratum_sl',
 ];
 
-const SERVICE_SECTIONS = 10;
+const SERVICE_SECTIONS = 11;
 const TABLE_SECTIONS = 24;
 
 // bs derives these bucket counts from each table's expected count and the
@@ -114,11 +114,11 @@ function countBy<T extends string> (values: T[]): Record<string, number> {
 }
 
 describe('catalog meta', () => {
-  it('declares the 49 sections and 573 settings it actually carries', () => {
-    expect(catalog.meta.sectionCount).toBe(49);
-    expect(catalog.meta.settingCount).toBe(573);
-    expect(sections).toHaveLength(49);
-    expect(settings).toHaveLength(573);
+  it('declares the 50 sections and 605 settings it actually carries', () => {
+    expect(catalog.meta.sectionCount).toBe(50);
+    expect(catalog.meta.settingCount).toBe(605);
+    expect(sections).toHaveLength(50);
+    expect(settings).toHaveLength(605);
   });
 
   it('prints sections in a deliberate order, [pool] after [node]', () => {
@@ -181,6 +181,10 @@ describe('sections', () => {
     expect(v2.noise_certificate.secret).toBeUndefined();
     expect(v2.payout_address.secret).toBeUndefined();
     expect(catalog.sections.signet.settings.key.secret).toBe(true);
+    const sl = catalog.sections.stratum_sl.settings;
+    expect(sl.credential.secret).toBe(true);
+    expect(sl.key_pass.secret).toBe(true);
+    expect(sl.payout_address.secret).toBeUndefined();
   });
 
   it('marks every service section with service=true and enableKey bind', () => {
@@ -231,7 +235,7 @@ describe('settings', () => {
 
   it('gives every setting a default of its kind, with the expected kind counts', () => {
     const matching = settings.filter((setting) => defaultMatchesKind(setting.kind, setting.default));
-    expect(matching).toHaveLength(573);
+    expect(matching).toHaveLength(605);
     expect(countBy(settings.map((setting) => setting.kind))).toEqual(EXPECTED_KIND_COUNTS);
   });
 

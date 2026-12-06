@@ -45,7 +45,7 @@ export const PRESETS: Preset[] = [
     id: 'mining-server',
     title: 'Mining server',
     rationale:
-      'Both Stratum servers, v1 and v2, accept miners on the local machine; set payout_address on each and the Noise keys on v2. Widen a bind to admit another host, or clear one to serve a single protocol.',
+      'Stratum v1 and v2 accept miners on the local machine; set payout_address on each and the Noise keys on v2. Widen a bind to admit another host, or clear one to serve a single protocol.',
     config: miningServer,
   },
   {

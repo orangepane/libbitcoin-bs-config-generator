@@ -10,9 +10,9 @@
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "92390774c704c66ad2a48fcef0e4f1dd489247967f7621f4eeb02ff0a64b5713",
-    "sectionCount": 49,
-    "settingCount": 573
+    "seedSha256": "11819652d688b7b9eb875983351349a845e6b284b51afe05d25be6e4f74096e9",
+    "sectionCount": 50,
+    "settingCount": 605
   },
   "sections": {
     "folders": {
@@ -6143,6 +6143,314 @@
           "key": "payout_address",
           "label": "Payout Address",
           "help": "The address paid by the coinbase.",
+          "tier": "advanced",
+          "kind": "text",
+          "default": "",
+          "emit": "whenChanged"
+        },
+        "rate_limit": {
+          "key": "rate_limit",
+          "label": "Rate Limit",
+          "help": "The send rate limit in bytes per second.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 0,
+          "emit": "whenChanged"
+        },
+        "safe": {
+          "key": "safe",
+          "label": "Safe",
+          "help": "IP address to secure bind (tls and/or Noise, detected), multiple allowed.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged"
+        },
+        "share_interval_seconds": {
+          "key": "share_interval_seconds",
+          "label": "Share Interval Seconds",
+          "help": "The target seconds between shares of a channel.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 10,
+          "emit": "whenChanged",
+          "unit": "seconds"
+        },
+        "start_difficulty": {
+          "key": "start_difficulty",
+          "label": "Start Difficulty",
+          "help": "The share difficulty of a new channel.",
+          "tier": "advanced",
+          "kind": "decimal",
+          "default": 0,
+          "emit": "whenChanged"
+        }
+      },
+      "service": true,
+      "enableKey": "bind"
+    },
+    "stratum_sl": {
+      "key": "stratum_sl",
+      "title": "Stratum Local",
+      "summary": "The Stratum local mining server, the shares it accepts and the blocks it submits, with a coinbase the miner may extend.",
+      "tier": "service",
+      "settings": {
+        "advertise": {
+          "key": "advertise",
+          "label": "Advertise",
+          "help": "The public [http|https://]host[:port] url, ws on its port, multiple allowed.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged"
+        },
+        "allow_opaque_origin": {
+          "key": "allow_opaque_origin",
+          "label": "Allow Opaque Origin",
+          "help": "Allow requests from opaque origin (see CORS).",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": false,
+          "emit": "whenChanged"
+        },
+        "authorize_timeout_seconds": {
+          "key": "authorize_timeout_seconds",
+          "label": "Authorize Timeout Seconds",
+          "help": "The seconds to register a connection (0 is unlimited).",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 15,
+          "emit": "whenChanged",
+          "unit": "seconds"
+        },
+        "bind": {
+          "key": "bind",
+          "label": "Bind",
+          "help": "IP address to bind, multiple allowed.",
+          "tier": "service",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged"
+        },
+        "cert_auth": {
+          "key": "cert_auth",
+          "label": "Certificate Authentication",
+          "help": "The trusted client certificate directory (*.PEM), enables client authentication.",
+          "tier": "advanced",
+          "kind": "path",
+          "default": "",
+          "emit": "whenChanged"
+        },
+        "cert_path": {
+          "key": "cert_path",
+          "label": "Certificate Path",
+          "help": "The path to the server certificate file (.PEM).",
+          "tier": "advanced",
+          "kind": "path",
+          "default": "",
+          "emit": "whenChanged"
+        },
+        "check_blocks": {
+          "key": "check_blocks",
+          "label": "Check Blocks",
+          "help": "Validate found blocks, otherwise organized as a milestone.",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": false,
+          "emit": "whenChanged"
+        },
+        "coinbase_tag": {
+          "key": "coinbase_tag",
+          "label": "Coinbase Tag",
+          "help": "The text carried by the coinbase input script.",
+          "tier": "advanced",
+          "kind": "text",
+          "default": "",
+          "emit": "whenChanged"
+        },
+        "compression": {
+          "key": "compression",
+          "label": "Compression",
+          "help": "Compress http response bodies as accepted by the request (gzip, deflate).",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": true,
+          "emit": "whenChanged"
+        },
+        "connect_timeout_seconds": {
+          "key": "connect_timeout_seconds",
+          "label": "Connect Timeout Seconds",
+          "help": "The time limit for connection establishment.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 0,
+          "emit": "whenChanged",
+          "unit": "seconds"
+        },
+        "connections": {
+          "key": "connections",
+          "label": "Connections",
+          "help": "The required maximum number of connections.",
+          "tier": "service",
+          "kind": "integer",
+          "default": 0,
+          "emit": "whenChanged"
+        },
+        "credential": {
+          "key": "credential",
+          "label": "Credential",
+          "help": "The 'username:password' authorization (not secure), multiple allowed.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged",
+          "secret": true
+        },
+        "expiration_minutes": {
+          "key": "expiration_minutes",
+          "label": "Expiration Minutes",
+          "help": "The maximum connection duration.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 0,
+          "emit": "whenChanged",
+          "unit": "minutes"
+        },
+        "extranonce_prefix_size": {
+          "key": "extranonce_prefix_size",
+          "label": "Extranonce Prefix Size",
+          "help": "The bytes of coinbase extranonce assigned to each session.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 4,
+          "emit": "whenChanged",
+          "min": 4
+        },
+        "extranonce_size": {
+          "key": "extranonce_size",
+          "label": "Extranonce Size",
+          "help": "The bytes of coinbase extranonce rolled by the miner.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 4,
+          "emit": "whenChanged"
+        },
+        "graffiti_budget": {
+          "key": "graffiti_budget",
+          "label": "Graffiti Budget",
+          "help": "The bytes of graffiti the miner may add to the coinbase (none by default).",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 0,
+          "emit": "whenChanged",
+          "min": 0
+        },
+        "host": {
+          "key": "host",
+          "label": "Host",
+          "help": "The host name (http verification), multiple allowed.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged"
+        },
+        "inactivity_minutes": {
+          "key": "inactivity_minutes",
+          "label": "Inactivity Minutes",
+          "help": "The idle timeout (http keep-alive).",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 0,
+          "emit": "whenChanged",
+          "unit": "minutes"
+        },
+        "key_pass": {
+          "key": "key_pass",
+          "label": "Key Pass",
+          "help": "The password to decrypt the server private key file (.PEM), optional.",
+          "tier": "advanced",
+          "kind": "text",
+          "default": "",
+          "emit": "whenChanged",
+          "secret": true
+        },
+        "key_path": {
+          "key": "key_path",
+          "label": "Key Path",
+          "help": "The path to the server private key file (.PEM).",
+          "tier": "advanced",
+          "kind": "path",
+          "default": "",
+          "emit": "whenChanged"
+        },
+        "maximum_backlog": {
+          "key": "maximum_backlog",
+          "label": "Maximum Backlog",
+          "help": "The maximum write backlog of a channel.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 1048576,
+          "emit": "whenChanged"
+        },
+        "maximum_buffer": {
+          "key": "maximum_buffer",
+          "label": "Maximum Buffer",
+          "help": "The maximum json response buffer size.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 65536,
+          "emit": "whenChanged"
+        },
+        "maximum_request": {
+          "key": "maximum_request",
+          "label": "Maximum Request",
+          "help": "The maximum allowed request size.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 1048576,
+          "emit": "whenChanged"
+        },
+        "miner_outputs": {
+          "key": "miner_outputs",
+          "label": "Miner Outputs",
+          "help": "The outputs the miner may add to the coinbase, allocating the reward (0 is the server payout).",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 0,
+          "emit": "whenChanged",
+          "min": 0
+        },
+        "minimum_buffer": {
+          "key": "minimum_buffer",
+          "label": "Minimum Buffer",
+          "help": "The minimum retained read buffer size.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 4096,
+          "emit": "whenChanged"
+        },
+        "minimum_difficulty": {
+          "key": "minimum_difficulty",
+          "label": "Minimum Difficulty",
+          "help": "The share difficulty floor of a channel.",
+          "tier": "advanced",
+          "kind": "decimal",
+          "default": 1,
+          "emit": "whenChanged"
+        },
+        "origin": {
+          "key": "origin",
+          "label": "Origin",
+          "help": "The allowed origin (see CORS), multiple allowed.",
+          "tier": "advanced",
+          "kind": "list",
+          "default": [],
+          "emit": "whenChanged"
+        },
+        "payout_address": {
+          "key": "payout_address",
+          "label": "Payout Address",
+          "help": "The address paid by the coinbase, required without miner outputs.",
           "tier": "advanced",
           "kind": "text",
           "default": "",

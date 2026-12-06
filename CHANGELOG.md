@@ -18,6 +18,9 @@ a registry, so the number exists for the deploy record and for references such a
   `/v1/metrics`.
 - `[signet] key`: the private keys of a signet challenge, signing the blocks the mining services
   submit. A field only, marked secret; never generated.
+- `[stratum_sl]`, the Stratum local mining server: 32 settings, modelled as a service so the
+  exposure warning covers it. `graffiti_budget` and `miner_outputs` let the miner extend the
+  coinbase it is given.
 
 ### Removed
 

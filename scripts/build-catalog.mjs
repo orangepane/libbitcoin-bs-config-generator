@@ -14,7 +14,7 @@ const OUT = 'src/catalog.json';
 
 const SERVICE_SECTIONS = new Set([
   'admin', 'native', 'bitcoind', 'zmq', 'btcd', 'electrum', 'sparrow', 'esplora',
-  'stratum_v1', 'stratum_v2',
+  'stratum_v1', 'stratum_v2', 'stratum_sl',
 ]);
 
 // Advanced settings promoted to Essentials.
