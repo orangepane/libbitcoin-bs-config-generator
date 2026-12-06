@@ -10,9 +10,9 @@
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "0e1c960fdfac947f41607654898a98f543b34fb905c01297629aaf35f9270385",
+    "seedSha256": "be8751dcf7dcb23c7a985e013c3b16a14e1671e5adb7210baa2f9e03b3cb9f36",
     "sectionCount": 47,
-    "settingCount": 558
+    "settingCount": 557
   },
   "sections": {
     "folders": {
@@ -236,16 +236,6 @@
       "summary": "Options that apply to the whole store.",
       "tier": "essential",
       "settings": {
-        "cold_reads": {
-          "key": "cold_reads",
-          "label": "Cold Reads",
-          "help": "Limit of concurrent prefetched block reads from disk (0 unlimited).",
-          "tier": "advanced",
-          "kind": "integer",
-          "default": 0,
-          "emit": "whenChanged",
-          "min": 0
-        },
         "gpu_scan_minimum": {
           "key": "gpu_scan_minimum",
           "label": "GPU Scan Minimum",
