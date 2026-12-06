@@ -10,9 +10,9 @@
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "697b3aa129b5af80142c5a549efd8de6a792c652f8e5b2147c6e14e84d6c381a",
+    "seedSha256": "9492c34c6cbe9f2d60b591022f1af30f93d1b56d26281ee48d8639e920ed91c7",
     "sectionCount": 47,
-    "settingCount": 567
+    "settingCount": 569
   },
   "sections": {
     "folders": {
@@ -3411,6 +3411,16 @@
           "emit": "whenChanged",
           "min": 0
         },
+        "maximum_subscriptions": {
+          "key": "maximum_subscriptions",
+          "label": "Maximum Subscriptions",
+          "help": "The maximum address subscriptions per connection.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 1000000,
+          "emit": "whenChanged",
+          "min": 0
+        },
         "minimum_buffer": {
           "key": "minimum_buffer",
           "label": "Minimum Buffer",
@@ -3648,6 +3658,16 @@
           "tier": "advanced",
           "kind": "integer",
           "default": 4000000,
+          "emit": "whenChanged",
+          "min": 0
+        },
+        "maximum_subscriptions": {
+          "key": "maximum_subscriptions",
+          "label": "Maximum Subscriptions",
+          "help": "The maximum address subscriptions per connection.",
+          "tier": "advanced",
+          "kind": "integer",
+          "default": 1000000,
           "emit": "whenChanged",
           "min": 0
         },

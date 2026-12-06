@@ -2244,6 +2244,13 @@
       "control": "number",
       "min": 0
     },
+    "maximum_subscriptions": {
+      "name": "Maximum Subscriptions",
+      "description": "The maximum address subscriptions per connection.",
+      "default": 1000000,
+      "control": "number",
+      "min": 0
+    },
     "minimum_buffer": {
       "name": "Minimum Buffer",
       "description": "The minimum retained read buffer size.",
@@ -2399,6 +2406,13 @@
       "name": "Maximum Request",
       "description": "The maximum allowed request size.",
       "default": 4000000,
+      "control": "number",
+      "min": 0
+    },
+    "maximum_subscriptions": {
+      "name": "Maximum Subscriptions",
+      "description": "The maximum address subscriptions per connection.",
+      "default": 1000000,
       "control": "number",
       "min": 0
     },
