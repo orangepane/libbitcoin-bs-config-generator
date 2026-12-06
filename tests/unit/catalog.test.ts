@@ -26,13 +26,13 @@ const EXPECTED_TIER_COUNTS: Record<string, number> = {
 };
 
 const EXPECTED_KIND_COUNTS: Record<Kind, number> = {
-  boolean: 99,
+  boolean: 104,
   integer: 289,
   decimal: 11,
   text: 45,
   path: 38,
   list: 74,
-  enum: 1,
+  enum: 6,
 };
 
 // The catalog's section order is the tool's own presentation order, not bs's
@@ -114,11 +114,11 @@ function countBy<T extends string> (values: T[]): Record<string, number> {
 }
 
 describe('catalog meta', () => {
-  it('declares the 47 sections and 557 settings it actually carries', () => {
+  it('declares the 47 sections and 567 settings it actually carries', () => {
     expect(catalog.meta.sectionCount).toBe(47);
-    expect(catalog.meta.settingCount).toBe(557);
+    expect(catalog.meta.settingCount).toBe(567);
     expect(sections).toHaveLength(47);
-    expect(settings).toHaveLength(557);
+    expect(settings).toHaveLength(567);
   });
 
   it('prints sections in a deliberate order, [pool] after [node]', () => {
@@ -230,7 +230,7 @@ describe('settings', () => {
 
   it('gives every setting a default of its kind, with the expected kind counts', () => {
     const matching = settings.filter((setting) => defaultMatchesKind(setting.kind, setting.default));
-    expect(matching).toHaveLength(557);
+    expect(matching).toHaveLength(567);
     expect(countBy(settings.map((setting) => setting.kind))).toEqual(EXPECTED_KIND_COUNTS);
   });
 
@@ -248,7 +248,7 @@ describe('settings', () => {
 
   it('describes every value of every enum', () => {
     const enums = settings.filter((setting) => setting.kind === 'enum');
-    expect(enums).toHaveLength(1);
+    expect(enums).toHaveLength(6);
 
     for (const setting of enums) {
       expect(setting.values, `${setting.key} values`).toBeDefined();

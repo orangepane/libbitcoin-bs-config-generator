@@ -10,9 +10,9 @@
     },
     "defaultsScope": "network",
     "generatedBy": "scripts/build-catalog.mjs from scripts/data/data.json",
-    "seedSha256": "be8751dcf7dcb23c7a985e013c3b16a14e1671e5adb7210baa2f9e03b3cb9f36",
+    "seedSha256": "697b3aa129b5af80142c5a549efd8de6a792c652f8e5b2147c6e14e84d6c381a",
     "sectionCount": 47,
-    "settingCount": 557
+    "settingCount": 567
   },
   "sections": {
     "folders": {
@@ -3735,6 +3735,34 @@
           "default": false,
           "emit": "whenChanged"
         },
+        "balance": {
+          "key": "balance",
+          "label": "Balance",
+          "help": "The conflict outcome of balances, and of address results without conflicts.",
+          "tier": "advanced",
+          "kind": "enum",
+          "default": "expected",
+          "emit": "whenChanged",
+          "valueHelp": {
+            "pessimistic": "Outcome of least value to receipts.",
+            "optimistic": "Outcome of greatest value to receipts.",
+            "expected": "Outcome chosen by template."
+          },
+          "values": [
+            {
+              "label": "Pessimistic",
+              "value": "pessimistic"
+            },
+            {
+              "label": "Optimistic",
+              "value": "optimistic"
+            },
+            {
+              "label": "Expected",
+              "value": "expected"
+            }
+          ]
+        },
         "bind": {
           "key": "bind",
           "label": "Bind",
@@ -3769,6 +3797,15 @@
           "tier": "advanced",
           "kind": "boolean",
           "default": true,
+          "emit": "whenChanged"
+        },
+        "conflicts": {
+          "key": "conflicts",
+          "label": "Conflicts",
+          "help": "Present conflicting unconfirmed transactions together.",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": false,
           "emit": "whenChanged"
         },
         "connect_timeout_seconds": {
@@ -4122,6 +4159,34 @@
           "default": false,
           "emit": "whenChanged"
         },
+        "balance": {
+          "key": "balance",
+          "label": "Balance",
+          "help": "The conflict outcome of balances, and of address results without conflicts.",
+          "tier": "advanced",
+          "kind": "enum",
+          "default": "expected",
+          "emit": "whenChanged",
+          "valueHelp": {
+            "pessimistic": "Outcome of least value to receipts.",
+            "optimistic": "Outcome of greatest value to receipts.",
+            "expected": "Outcome chosen by template."
+          },
+          "values": [
+            {
+              "label": "Pessimistic",
+              "value": "pessimistic"
+            },
+            {
+              "label": "Optimistic",
+              "value": "optimistic"
+            },
+            {
+              "label": "Expected",
+              "value": "expected"
+            }
+          ]
+        },
         "bind": {
           "key": "bind",
           "label": "Bind",
@@ -4156,6 +4221,15 @@
           "tier": "advanced",
           "kind": "boolean",
           "default": true,
+          "emit": "whenChanged"
+        },
+        "conflicts": {
+          "key": "conflicts",
+          "label": "Conflicts",
+          "help": "Present conflicting unconfirmed transactions together.",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": false,
           "emit": "whenChanged"
         },
         "connect_timeout_seconds": {
@@ -4382,6 +4456,34 @@
           "default": false,
           "emit": "whenChanged"
         },
+        "balance": {
+          "key": "balance",
+          "label": "Balance",
+          "help": "The conflict outcome of balances, and of address results without conflicts.",
+          "tier": "advanced",
+          "kind": "enum",
+          "default": "expected",
+          "emit": "whenChanged",
+          "valueHelp": {
+            "pessimistic": "Outcome of least value to receipts.",
+            "optimistic": "Outcome of greatest value to receipts.",
+            "expected": "Outcome chosen by template."
+          },
+          "values": [
+            {
+              "label": "Pessimistic",
+              "value": "pessimistic"
+            },
+            {
+              "label": "Optimistic",
+              "value": "optimistic"
+            },
+            {
+              "label": "Expected",
+              "value": "expected"
+            }
+          ]
+        },
         "banner_message": {
           "key": "banner_message",
           "label": "Banner Message",
@@ -4425,6 +4527,15 @@
           "tier": "advanced",
           "kind": "boolean",
           "default": true,
+          "emit": "whenChanged"
+        },
+        "conflicts": {
+          "key": "conflicts",
+          "label": "Conflicts",
+          "help": "Present conflicting unconfirmed transactions together.",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": false,
           "emit": "whenChanged"
         },
         "connect_timeout_seconds": {
@@ -4729,6 +4840,34 @@
           "default": false,
           "emit": "whenChanged"
         },
+        "balance": {
+          "key": "balance",
+          "label": "Balance",
+          "help": "The conflict outcome of balances, and of address results without conflicts.",
+          "tier": "advanced",
+          "kind": "enum",
+          "default": "expected",
+          "emit": "whenChanged",
+          "valueHelp": {
+            "pessimistic": "Outcome of least value to receipts.",
+            "optimistic": "Outcome of greatest value to receipts.",
+            "expected": "Outcome chosen by template."
+          },
+          "values": [
+            {
+              "label": "Pessimistic",
+              "value": "pessimistic"
+            },
+            {
+              "label": "Optimistic",
+              "value": "optimistic"
+            },
+            {
+              "label": "Expected",
+              "value": "expected"
+            }
+          ]
+        },
         "banner_message": {
           "key": "banner_message",
           "label": "Banner Message",
@@ -4772,6 +4911,15 @@
           "tier": "advanced",
           "kind": "boolean",
           "default": true,
+          "emit": "whenChanged"
+        },
+        "conflicts": {
+          "key": "conflicts",
+          "label": "Conflicts",
+          "help": "Present conflicting unconfirmed transactions together.",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": false,
           "emit": "whenChanged"
         },
         "connect_timeout_seconds": {
@@ -5076,6 +5224,34 @@
           "default": false,
           "emit": "whenChanged"
         },
+        "balance": {
+          "key": "balance",
+          "label": "Balance",
+          "help": "The conflict outcome of balances, and of address results without conflicts.",
+          "tier": "advanced",
+          "kind": "enum",
+          "default": "expected",
+          "emit": "whenChanged",
+          "valueHelp": {
+            "pessimistic": "Outcome of least value to receipts.",
+            "optimistic": "Outcome of greatest value to receipts.",
+            "expected": "Outcome chosen by template."
+          },
+          "values": [
+            {
+              "label": "Pessimistic",
+              "value": "pessimistic"
+            },
+            {
+              "label": "Optimistic",
+              "value": "optimistic"
+            },
+            {
+              "label": "Expected",
+              "value": "expected"
+            }
+          ]
+        },
         "bind": {
           "key": "bind",
           "label": "Bind",
@@ -5110,6 +5286,15 @@
           "tier": "advanced",
           "kind": "boolean",
           "default": true,
+          "emit": "whenChanged"
+        },
+        "conflicts": {
+          "key": "conflicts",
+          "label": "Conflicts",
+          "help": "Present conflicting unconfirmed transactions together.",
+          "tier": "advanced",
+          "kind": "boolean",
+          "default": false,
           "emit": "whenChanged"
         },
         "connect_timeout_seconds": {

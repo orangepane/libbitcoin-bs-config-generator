@@ -2457,6 +2457,22 @@
       "default": false,
       "control": "flag"
     },
+    "balance": {
+      "name": "Balance",
+      "description": {
+        "value": "The conflict outcome of balances, and of address results without conflicts.",
+        "pessimistic": "Outcome of least value to receipts.",
+        "optimistic": "Outcome of greatest value to receipts.",
+        "expected": "Outcome chosen by template."
+      },
+      "default": "expected",
+      "control": "select",
+      "values": [
+        "Pessimistic [pessimistic]",
+        "Optimistic [optimistic]",
+        "Expected [expected]"
+      ]
+    },
     "bind": {
       "name": "Bind",
       "description": "IP address to bind (empty disables).",
@@ -2479,6 +2495,12 @@
       "name": "Compression",
       "description": "Compress response bodies as accepted by the request (gzip, deflate).",
       "default": true,
+      "control": "flag"
+    },
+    "conflicts": {
+      "name": "Conflicts",
+      "description": "Present conflicting unconfirmed transactions together.",
+      "default": false,
       "control": "flag"
     },
     "connect_timeout_seconds": {
@@ -2713,6 +2735,22 @@
       "default": false,
       "control": "flag"
     },
+    "balance": {
+      "name": "Balance",
+      "description": {
+        "value": "The conflict outcome of balances, and of address results without conflicts.",
+        "pessimistic": "Outcome of least value to receipts.",
+        "optimistic": "Outcome of greatest value to receipts.",
+        "expected": "Outcome chosen by template."
+      },
+      "default": "expected",
+      "control": "select",
+      "values": [
+        "Pessimistic [pessimistic]",
+        "Optimistic [optimistic]",
+        "Expected [expected]"
+      ]
+    },
     "bind": {
       "name": "Bind",
       "description": "IP address to bind (empty disables).",
@@ -2735,6 +2773,12 @@
       "name": "Compression",
       "description": "Compress response bodies as accepted by the request (gzip, deflate).",
       "default": true,
+      "control": "flag"
+    },
+    "conflicts": {
+      "name": "Conflicts",
+      "description": "Present conflicting unconfirmed transactions together.",
+      "default": false,
       "control": "flag"
     },
     "connect_timeout_seconds": {
@@ -2885,6 +2929,22 @@
       "default": false,
       "control": "flag"
     },
+    "balance": {
+      "name": "Balance",
+      "description": {
+        "value": "The conflict outcome of balances, and of address results without conflicts.",
+        "pessimistic": "Outcome of least value to receipts.",
+        "optimistic": "Outcome of greatest value to receipts.",
+        "expected": "Outcome chosen by template."
+      },
+      "default": "expected",
+      "control": "select",
+      "values": [
+        "Pessimistic [pessimistic]",
+        "Optimistic [optimistic]",
+        "Expected [expected]"
+      ]
+    },
     "banner_message": {
       "name": "Banner Message",
       "description": "String returned by server.banner.",
@@ -2913,6 +2973,12 @@
       "name": "Compression",
       "description": "Compress http response bodies as accepted by the request (gzip, deflate).",
       "default": true,
+      "control": "flag"
+    },
+    "conflicts": {
+      "name": "Conflicts",
+      "description": "Present conflicting unconfirmed transactions together.",
+      "default": false,
       "control": "flag"
     },
     "connect_timeout_seconds": {
@@ -3116,6 +3182,22 @@
       "default": false,
       "control": "flag"
     },
+    "balance": {
+      "name": "Balance",
+      "description": {
+        "value": "The conflict outcome of balances, and of address results without conflicts.",
+        "pessimistic": "Outcome of least value to receipts.",
+        "optimistic": "Outcome of greatest value to receipts.",
+        "expected": "Outcome chosen by template."
+      },
+      "default": "expected",
+      "control": "select",
+      "values": [
+        "Pessimistic [pessimistic]",
+        "Optimistic [optimistic]",
+        "Expected [expected]"
+      ]
+    },
     "banner_message": {
       "name": "Banner Message",
       "description": "String returned by server.banner.",
@@ -3144,6 +3226,12 @@
       "name": "Compression",
       "description": "Compress http response bodies as accepted by the request (gzip, deflate).",
       "default": true,
+      "control": "flag"
+    },
+    "conflicts": {
+      "name": "Conflicts",
+      "description": "Present conflicting unconfirmed transactions together.",
+      "default": false,
       "control": "flag"
     },
     "connect_timeout_seconds": {
@@ -3347,6 +3435,22 @@
       "default": false,
       "control": "flag"
     },
+    "balance": {
+      "name": "Balance",
+      "description": {
+        "value": "The conflict outcome of balances, and of address results without conflicts.",
+        "pessimistic": "Outcome of least value to receipts.",
+        "optimistic": "Outcome of greatest value to receipts.",
+        "expected": "Outcome chosen by template."
+      },
+      "default": "expected",
+      "control": "select",
+      "values": [
+        "Pessimistic [pessimistic]",
+        "Optimistic [optimistic]",
+        "Expected [expected]"
+      ]
+    },
     "bind": {
       "name": "Bind",
       "description": "IP address to bind (empty disables).",
@@ -3369,6 +3473,12 @@
       "name": "Compression",
       "description": "Compress response bodies as accepted by the request (gzip, deflate).",
       "default": true,
+      "control": "flag"
+    },
+    "conflicts": {
+      "name": "Conflicts",
+      "description": "Present conflicting unconfirmed transactions together.",
+      "default": false,
       "control": "flag"
     },
     "connect_timeout_seconds": {

@@ -7,6 +7,12 @@ a registry, so the number exists for the deploy record and for references such a
 
 ## Unreleased
 
+### Added
+
+- `balance` and `conflicts` on bitcoind, btcd, Electrum, Sparrow and Esplora: the conflict
+  outcome of balances (`pessimistic`, `optimistic` or `expected`), and whether conflicting
+  unconfirmed transactions are presented together.
+
 ### Removed
 
 - `database.cold_reads`, which `bs` no longer declares.
