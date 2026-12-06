@@ -367,6 +367,22 @@ describe('stratum-without-payout', () => {
   it('stays quiet when the server is off', () => {
     expect(ids(evaluateWarnings(defaults, defaults, catalog))).not.toContain('stratum-without-payout');
   });
+
+  it('notices the local server while the miner adds no outputs', () => {
+    const settings = withChanges({ stratum_sl: { bind: ['127.0.0.1'] } });
+    const warning = only(evaluateWarnings(settings, defaults, catalog), 'stratum-without-payout');
+
+    expect(warning.section).toBe('stratum_sl');
+    expect(warning.message).toContain('stratum_sl.miner_outputs is 0');
+  });
+
+  it('stays quiet on the local server once the miner allocates outputs', () => {
+    const settings = withChanges({
+      stratum_sl: { bind: ['127.0.0.1'], miner_outputs: 1 },
+    });
+
+    expect(ids(evaluateWarnings(settings, defaults, catalog))).not.toContain('stratum-without-payout');
+  });
 });
 
 describe('warning shape and purity', () => {

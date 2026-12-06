@@ -22,6 +22,12 @@ a registry, so the number exists for the deploy record and for references such a
   exposure warning covers it. `graffiti_budget` and `miner_outputs` let the miner extend the
   coinbase it is given.
 
+### Changed
+
+- The no-payout note covers `stratum_sl` and says the condition it depends on: with
+  `miner_outputs` above 0 the miner allocates the reward, so the coinbase it is handed pays no
+  address.
+
 ### Removed
 
 - `database.cold_reads`, which `bs` no longer declares.
