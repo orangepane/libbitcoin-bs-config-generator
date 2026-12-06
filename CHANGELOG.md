@@ -14,6 +14,8 @@ a registry, so the number exists for the deploy record and for references such a
   unconfirmed transactions are presented together.
 - `maximum_subscriptions` on admin and native: the address subscriptions one connection may
   hold.
+- `[metrics]`: `enable`, `diagnostics_seconds` and `totals_seconds`, the counters admin serves at
+  `/v1/metrics`.
 
 ### Removed
 

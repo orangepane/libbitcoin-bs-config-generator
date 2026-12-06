@@ -1565,6 +1565,31 @@
       "control": "flag"
     }
   },
+  "metrics": {
+    "section": "Metrics",
+    "description": "The node's own counters, collected on a timer and served by admin.",
+    "advanced": false,
+    "diagnostics_seconds": {
+      "name": "Diagnostics Seconds",
+      "description": "Seconds between peer channel diagnostics collections.",
+      "default": 60,
+      "control": "number",
+      "min": 0
+    },
+    "enable": {
+      "name": "Enable",
+      "description": "Collect node metrics, served by admin at /v1/metrics.",
+      "default": false,
+      "control": "flag"
+    },
+    "totals_seconds": {
+      "name": "Totals Seconds",
+      "description": "Seconds between network totals collections.",
+      "default": 10,
+      "control": "number",
+      "min": 0
+    }
+  },
   "network": {
     "section": "Network",
     "description": "Settings shared by all P2P connections: threads, connection timing, send rate, and address allow and deny lists.",

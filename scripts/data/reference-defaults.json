@@ -282,6 +282,11 @@
     "template_interval_seconds": 30,
     "thread_priority": true
   },
+  "metrics": {
+    "diagnostics_seconds": 60,
+    "enable": false,
+    "totals_seconds": 10
+  },
   "network": {
     "blacklist": [],
     "connect_timeout_seconds": 5,
